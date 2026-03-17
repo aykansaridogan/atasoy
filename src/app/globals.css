@@ -6,20 +6,13 @@
   --primary-light: #0077CC;
   --primary-dark: #003D73;
   --accent: #FFB800;
-  
-  /* Space Gray Dark Theme */
-  --space-gray: #1a1a1e;
-  --space-gray-dark: #121214;
-  --space-gray-light: #242429;
-  --space-text: #e2e8f0;
-  --space-text-dim: #94a3b8;
-  
+
   /* Grayscale - Light Theme Default */
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  
+
   --white: #ffffff;
   --gray-50: #F9FAFB;
   --gray-100: #F3F4F6;
@@ -60,7 +53,12 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   color: var(--text-primary);
