@@ -1,0 +1,185 @@
+.footer {
+  background: #ffffff;
+  color: var(--text-primary);
+  padding-top: 80px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 80px;
+  padding-bottom: 80px;
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.footerLogo {
+  display: inline-block;
+}
+
+.logoImg {
+  object-fit: contain;
+  /* Applying a clean blue tint for light theme - copied from Header */
+  filter: brightness(0) saturate(100%) invert(21%) sepia(91%) saturate(1637%) hue-rotate(196deg) brightness(89%) contrast(100%);
+}
+
+.brandDesc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 340px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socialIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: white;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+}
+
+.socialIcon:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(1, 81, 152, 0.1);
+}
+
+.footerLinks h3,
+.footerContact h3 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+  font-weight: 800;
+  position: relative;
+}
+
+.footerLinks h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 24px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.footerLinks ul li {
+  margin-bottom: 15px;
+}
+
+.footerLinks ul li a {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.arrowIcon {
+  color: var(--primary);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: var(--transition);
+}
+
+.footerLinks ul li a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+.footerLinks ul li a:hover .arrowIcon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.contactItems {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactItem {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.contactItem svg {
+  color: var(--primary);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.contactItem p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footerBottom {
+  padding: 30px 0;
+  border-top: 1px solid var(--gray-200);
+}
+
+.bottomContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 25px;
+}
+
+.legalLinks a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 1200px) {
+  .footerGrid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .bottomContent {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
