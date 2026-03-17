@@ -1,6 +1,6 @@
 .servicesSection {
   padding: 140px 0;
-  background: var(--space-gray);
+  background: var(--bg-secondary);
   position: relative;
   overflow: hidden;
 }
@@ -39,7 +39,7 @@
   font-size: 3.5rem;
   font-weight: 800;
   letter-spacing: -2px;
-  color: var(--white);
+  color: var(--text-primary);
   margin: 10px 0;
   text-transform: uppercase;
 }
@@ -47,9 +47,10 @@
 .subtitle {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--space-text-dim);
+  color: var(--text-secondary);
   letter-spacing: 4px;
   text-transform: uppercase;
+  opacity: 0.7;
 }
 
 .navButtons {
@@ -62,15 +63,15 @@
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  background: var(--space-gray-light);
-  color: white;
+  background: var(--white);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--gray-200);
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
 }
 
 .navBtn:hover {
@@ -109,12 +110,12 @@
 .modernCard {
   position: relative;
   height: 380px;
-  background: var(--space-gray-light);
+  background: var(--white);
   border-radius: 40px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--gray-100);
   cursor: pointer;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -136,18 +137,18 @@
 }
 
 .cardIcon {
-  color: var(--primary-light);
+  color: var(--primary);
   margin-bottom: 30px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--gray-50);
   padding: 22px;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--gray-100);
 }
 
 .cardTitle {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--white);
+  color: var(--text-primary);
   letter-spacing: -0.5px;
 }
 
