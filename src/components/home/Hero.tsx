@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
-import styles from './Hero.module.css';
+import styles from './styles/Hero.module.css';
 
 const slides = [
   {

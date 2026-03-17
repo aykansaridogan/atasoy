@@ -1,0 +1,129 @@
+.brandsCarouselSection {
+  padding: 140px 0;
+  background: #ffffff;
+}
+
+.servicesHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.titleWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.topLine {
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.bottomLine {
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.servicesHeader h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #1a1a1a;
+  margin: 10px 0;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #a0a0a0;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.brandCarouselWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.brandEmbla {
+  overflow: hidden;
+  width: 100%;
+}
+
+.brandEmblaContainer {
+  display: flex;
+}
+
+.brandSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 40px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .brandSlide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brandSlide {
+    flex: 0 0 25%;
+  }
+}
+
+.brandLogoInner {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  padding: 20px;
+  border: 1px solid transparent;
+}
+
+.brandLogoInner:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: #f1f5f9;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.brandNavBtn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.brandNavBtn:hover {
+  background: var(--primary);
+  transform: scale(1.1);
+}

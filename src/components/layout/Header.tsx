@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import styles from './Header.module.css';
+import styles from './styles/Header.module.css';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);

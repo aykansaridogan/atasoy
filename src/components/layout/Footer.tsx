@@ -13,7 +13,7 @@ import {
   Linkedin,
   ArrowRight
 } from 'lucide-react';
-import styles from './Footer.module.css';
+import styles from './styles/Footer.module.css';
 
 const Footer = () => {
   const fadeInUp = {
