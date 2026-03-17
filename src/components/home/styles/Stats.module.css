@@ -1,8 +1,8 @@
 .statsSection {
   padding: 100px 0;
-  background: white;
-  border-top: 1px solid #f1f5f9;
-  border-bottom: 1px solid #f1f5f9;
+  background: var(--space-gray);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .statsGrid {
@@ -32,7 +32,7 @@
 .statNum {
   font-size: 4.5rem;
   font-weight: 900;
-  color: #1a1a1a;
+  color: var(--white);
   line-height: 1;
   letter-spacing: -3px;
 }
@@ -40,7 +40,7 @@
 .statLabel {
   font-size: 0.9rem;
   font-weight: 800;
-  color: #64748b;
+  color: var(--space-text-dim);
   letter-spacing: 1px;
   max-width: 200px;
   text-transform: uppercase;

@@ -1,8 +1,8 @@
 .footer {
-  background: #ffffff;
-  color: var(--text-primary);
+  background: var(--space-gray-dark);
+  color: var(--white);
   padding-top: 80px;
-  border-top: 1px solid var(--gray-100);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .footerGrid {
@@ -24,12 +24,11 @@
 
 .logoImg {
   object-fit: contain;
-  /* Applying a clean blue tint for light theme - copied from Header */
-  filter: brightness(0) saturate(100%) invert(21%) sepia(91%) saturate(1637%) hue-rotate(196deg) brightness(89%) contrast(100%);
+  filter: brightness(0) invert(1);
 }
 
 .brandDesc {
-  color: var(--text-secondary);
+  color: var(--space-text-dim);
   font-size: 1rem;
   line-height: 1.8;
   max-width: 340px;
@@ -44,12 +43,12 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: white;
-  color: var(--primary);
+  background: var(--space-gray-light);
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--gray-200);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   transition: var(--transition);
 }
 
@@ -58,12 +57,12 @@
   color: white;
   border-color: var(--primary);
   transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(1, 81, 152, 0.1);
+  box-shadow: 0 10px 20px rgba(1, 81, 152, 0.2);
 }
 
 .footerLinks h3,
 .footerContact h3 {
-  color: var(--text-primary);
+  color: var(--white);
   font-size: 1.25rem;
   margin-bottom: 30px;
   font-weight: 800;
@@ -86,7 +85,7 @@
 }
 
 .footerLinks ul li a {
-  color: var(--text-secondary);
+  color: var(--space-text-dim);
   font-size: 0.95rem;
   font-weight: 500;
   display: flex;
@@ -96,14 +95,14 @@
 }
 
 .arrowIcon {
-  color: var(--primary);
+  color: var(--primary-light);
   opacity: 0;
   transform: translateX(-10px);
   transition: var(--transition);
 }
 
 .footerLinks ul li a:hover {
-  color: var(--primary);
+  color: var(--white);
   padding-left: 5px;
 }
 
@@ -125,27 +124,27 @@
 }
 
 .contactItem svg {
-  color: var(--primary);
+  color: var(--primary-light);
   margin-top: 3px;
   flex-shrink: 0;
 }
 
 .contactItem p {
-  color: var(--text-secondary);
+  color: var(--space-text-dim);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 .footerBottom {
   padding: 30px 0;
-  border-top: 1px solid var(--gray-200);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .bottomContent {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--gray-500);
+  color: var(--space-text-dim);
   font-size: 0.9rem;
 }
 
@@ -155,7 +154,7 @@
 }
 
 .legalLinks a:hover {
-  color: var(--primary);
+  color: var(--white);
 }
 
 @media (max-width: 1200px) {
