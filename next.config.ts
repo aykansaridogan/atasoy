@@ -103,6 +103,11 @@ const nextConfig: NextConfig = {
         hostname: 'www.citypng.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
     ],
   },
 };

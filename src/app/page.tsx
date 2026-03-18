@@ -6,6 +6,7 @@ import Services from "@/components/home/Services";
 import Partners from "@/components/home/Partners";
 import Stats from "@/components/home/Stats";
 import Brands from "@/components/home/Brands";
+import News from "@/components/home/News";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <Partners />
       <Stats />
       <Brands />
+      <News />
     </div>
   );
 }

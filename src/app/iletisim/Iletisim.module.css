@@ -1,0 +1,276 @@
+.iletisimPage {
+  min-height: 100vh;
+  background: #ffffff;
+  padding-bottom: 120px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 160px 0 80px;
+  text-align: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(1, 81, 152, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  display: inline-block;
+  background: #f1f5f9;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #015198;
+  margin-bottom: 24px;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 950;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.heroTitle span {
+  color: #015198;
+}
+
+/* ── CONTACT INFO SECTION ── */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.contactInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.infoCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 48px;
+  transition: all 0.4s cubic-bezier(0.2, 1, 0.2, 1);
+  position: relative;
+}
+
+.activeCard {
+  border-color: #015198 !important;
+  background: #ffffff !important;
+  box-shadow: 0 40px 80px rgba(1, 81, 152, 0.06);
+}
+
+.cardTag {
+  background: #015198;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.branchTitle {
+  font-size: 1.8rem;
+  font-weight: 950;
+  margin-bottom: 32px;
+}
+
+.infoLine {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.infoIcon {
+  width: 48px;
+  height: 48px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #015198;
+}
+
+.infoDetails h4 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.infoDetails p, .infoDetails a {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── MAP ── */
+.mapWrapper {
+  margin-top: 80px;
+  height: 500px;
+  border-radius: 48px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.mapIframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── FORM ── */
+.formSection {
+  margin-top: 140px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.formBox {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 64px;
+  padding: 80px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.03);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.formGroup.full {
+  grid-column: span 2;
+}
+
+.input, .textarea {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 20px 24px;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.input:focus, .textarea:focus {
+  background: white;
+  border-color: #015198;
+  box-shadow: 0 0 0 4px rgba(1, 81, 152, 0.05);
+}
+
+.submitBtn {
+  background: #015198;
+  color: white;
+  padding: 24px 64px;
+  border-radius: 100px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  width: 100%;
+  margin-top: 24px;
+  transition: all 0.4s;
+}
+
+/* ── UNUTULAN ALT ALAN (ELITE INFO) ── */
+.bottomInfoSection {
+  margin-top: 160px;
+  background: #f8fafc;
+  padding: 100px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.infoBlock {
+  background: white;
+  padding: 40px;
+  border-radius: 40px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  transition: all 0.4s;
+}
+
+.infoBlock:hover {
+  transform: translateY(-10px);
+  border-color: #015198;
+  box-shadow: 0 30px 60px rgba(1, 81, 152, 0.05);
+}
+
+.blockIcon {
+  width: 72px;
+  height: 72px;
+  background: rgba(1, 81, 152, 0.05);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #015198;
+  margin: 0 auto 24px;
+}
+
+.blockTitle {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.blockText {
+  font-size: 1rem;
+  color: #64748b;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.waBtn {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.waBtn:hover {
+  background: #128c7e;
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .infoGrid { grid-template-columns: 1fr; }
+  .formBox { padding: 40px 24px; }
+  .contactInfoGrid { grid-template-columns: 1fr; }
+}

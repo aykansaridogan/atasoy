@@ -1,0 +1,167 @@
+.akinsoftPage {
+  min-height: 100vh;
+  background: #ffffff;
+  padding-bottom: 120px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 160px 0 100px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 30%, rgba(220, 38, 38, 0.03) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 850;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 950;
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+
+.title span {
+  color: #dc2626;
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #64748b;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ── VISION SECTION ── */
+.visionSection {
+  padding: 120px 0;
+  position: relative;
+}
+
+.visionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.visionText h2 {
+  font-size: 2.8rem;
+  font-weight: 950;
+  margin-bottom: 30px;
+  letter-spacing: -1.5px;
+}
+
+.visionText p {
+  font-size: 1.15rem;
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.highlightBox {
+  background: #f8fafc;
+  border-left: 6px solid #dc2626;
+  padding: 40px;
+  border-radius: 0 32px 32px 0;
+  font-style: italic;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.03);
+}
+
+/* ── SOLUTIONS GRID ── */
+.solutionsSection {
+  padding: 100px 0;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionHeader h3 {
+  font-size: 2.2rem;
+  font-weight: 950;
+  margin-bottom: 12px;
+}
+
+.solutionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.solutionCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 40px;
+  border-radius: 32px;
+  transition: all 0.4s;
+}
+
+.solutionCard:hover {
+  transform: translateY(-8px);
+  border-color: #dc2626;
+  box-shadow: 0 20px 40px rgba(220, 38, 38, 0.05);
+}
+
+.solutionCard h4 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.solutionCard p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .visionGrid { grid-template-columns: 1fr; gap: 40px; }
+  .solutionGrid { grid-template-columns: repeat(2, 1fr); }
+  .container { padding: 0 20px; }
+}
+
+@media (max-width: 768px) {
+  .solutionGrid { grid-template-columns: 1fr; }
+  .title { font-size: 3rem; }
+}

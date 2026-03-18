@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Instagram, 
-  Facebook, 
-  Twitter, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Instagram,
+  Facebook,
+  Twitter,
   Linkedin,
   ArrowRight
 } from 'lucide-react';
@@ -42,18 +42,18 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.footerGrid}`}>
-        <motion.div 
+        <motion.div
           className={styles.footerBrand}
           variants={fadeInUp}
           initial="initial"
           whileInView="whileInView"
         >
           <Link href="/" className={styles.footerLogo}>
-            <Image 
-              src="https://www.atasoyelektronik.com.tr/wp-content/uploads/2015/10/logo-white.png" 
-              alt="Atasoy Teknoloji" 
-              width={180} 
-              height={50} 
+            <Image
+              src="https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/01/basis-logo-light-x2-3-2.png"
+              alt="Atasoy Teknoloji"
+              width={160}
+              height={50}
               className={styles.logoImg}
             />
           </Link>
@@ -69,7 +69,7 @@ const Footer = () => {
           </div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className={styles.footerLinks}
           variants={fadeInUp}
           initial="initial"
@@ -88,7 +88,7 @@ const Footer = () => {
           </ul>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className={styles.footerLinks}
           variants={fadeInUp}
           initial="initial"
@@ -107,7 +107,7 @@ const Footer = () => {
           </ul>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className={styles.footerContact}
           variants={fadeInUp}
           initial="initial"
@@ -121,11 +121,11 @@ const Footer = () => {
             </div>
             <div className={styles.contactItem}>
               <Phone size={18} />
-              <p>+90 (274) 123 45 67</p>
+              <p><a href="tel:+902743330287">+90 (274) 333 0 287</a></p>
             </div>
             <div className={styles.contactItem}>
               <Mail size={18} />
-              <p>info@atasoyelektronik.com.tr</p>
+              <p><a href="mailto:bilgi@atasoyelektronik.com.tr">bilgi@atasoyelektronik.com.tr</a></p>
             </div>
           </div>
         </motion.div>

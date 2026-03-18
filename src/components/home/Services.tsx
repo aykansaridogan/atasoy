@@ -5,14 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
-import { 
-  Wind, 
-  Link as LinkIcon, 
-  MessageCircle, 
-  Eye, 
-  Bus, 
-  ChevronLeft, 
-  ChevronRight 
+import {
+  Wind,
+  Link as LinkIcon,
+  MessageCircle,
+  Eye,
+  Bus,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import styles from "./styles/Services.module.css";
 
@@ -78,7 +78,7 @@ const Services = () => {
   return (
     <section className={styles.servicesSection}>
       <div className="container">
-        <motion.div 
+        <motion.div
           className={styles.servicesHeader}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

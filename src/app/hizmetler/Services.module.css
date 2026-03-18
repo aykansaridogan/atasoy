@@ -1,0 +1,1042 @@
+/* ============================================
+   HİZMETLER SAYFASI — KURUMSAL AÇIK TEMA
+   (Hakkımızda sayfasıyla uyumlu)
+   ============================================ */
+
+.servicesPage {
+  background: var(--bg-primary);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================================
+   HERO — Fotoğrafsız, Gradient Arka Plan
+   ========================================== */
+.hero {
+  position: relative;
+  padding: 160px 0 100px;
+  background: var(--bg-primary);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Süslü arka plan deseni */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(1, 81, 152, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(1, 81, 152, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Grid dot pattern */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(1, 81, 152, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.heroBadge {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--gray-100);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(1, 81, 152, 0.12);
+}
+
+.heroTitle {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.heroTitle span {
+  color: var(--primary);
+}
+
+.heroDesc {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Çizgi ayırıcı */
+.heroDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 60px;
+}
+
+.heroDivider::before,
+.heroDivider::after {
+  content: '';
+  width: 80px;
+  height: 2px;
+  background: var(--gray-200);
+}
+
+.heroDividerDot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* ==========================================
+   SERVİS KARTLARI BÖLÜMÜ
+   ========================================== */
+.servicesSection {
+  padding: 80px 0 100px;
+  background: var(--bg-primary);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.serviceCard {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 32px;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+}
+
+.serviceCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(1, 81, 152, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.serviceCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: rgba(1, 81, 152, 0.3);
+  box-shadow: 0 40px 80px rgba(1, 81, 152, 0.12);
+}
+
+.serviceCard:hover::before {
+  opacity: 1;
+}
+
+.cardTag {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary);
+  background: rgba(1, 81, 152, 0.08);
+  padding: 5px 12px;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 28px;
+  width: fit-content;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ==========================================
+   ANİMASYON KAPSAYICI
+   ========================================== */
+.animContainer {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  background: transparent;
+  border-radius: 24px;
+  border: none;
+  position: relative;
+  overflow: visible;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-primary-light {
+  color: var(--primary-light);
+}
+
+/* Animation sub-components (telefon, kamera vb.) */
+.phoneWrapper,
+.cameraBase,
+.fireHub,
+.antennaHub,
+.hologramContainer,
+.accessHub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: auto;
+}
+
+.phoneWrapper {
+  overflow: visible;
+}
+
+.avatarContainer {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--primary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(1, 81, 152, 0.3);
+}
+
+/* Konuşma Baloncuğu */
+.speechBubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 18px 18px 18px 4px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 20;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.bubbleTail {
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-right: 1.5px solid var(--gray-200);
+  border-bottom: 1.5px solid var(--gray-200);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Kamera — Göz Animasyonu */
+.eyeOuter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.eyeBrow {
+  width: 72px;
+  height: 5px;
+  background: var(--gray-700);
+  border-radius: 100px;
+  margin-bottom: 4px;
+  transition: transform 0.3s;
+}
+
+.serviceCard:hover .eyeBrow {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.eyeSocket {
+  width: 90px;
+  height: 54px;
+  background: white;
+  border-radius: 50%;
+  border: 3px solid var(--gray-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.eyeIris {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 40% 35%, #2563eb, #015198 50%, #012d5c);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 0 2px rgba(1, 81, 152, 0.2);
+  will-change: transform;
+}
+
+.eyePupil {
+  width: 18px;
+  height: 18px;
+  background: #0a0a0a;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 3px;
+}
+
+.eyeGlint {
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.eyeLid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gray-700);
+  border-radius: 50%;
+  transform-origin: top center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Yangın Alarm — Yeni Panel */
+.fireHub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.alarmPanel {
+  width: 100px;
+  height: 72px;
+  border-radius: 16px;
+  border: 2px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.alarmPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #dc2626;
+  border-radius: 16px 16px 0 0;
+}
+
+.sirenIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ledRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alarmLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gray-300);
+}
+
+.alarmText {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #dc2626;
+  white-space: nowrap;
+}
+
+
+/* Geçiş Kontrol */
+.readerBase {
+  width: 50px;
+  height: 70px;
+  background: var(--gray-100);
+  border-radius: 10px;
+  border: 2px solid var(--gray-300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.statusLight {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray-400);
+  transition: all 0.3s;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.statusLight.active {
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+.accessHub {
+  gap: 20px;
+}
+
+.accessCard {
+  width: 60px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 8px;
+  will-change: transform, opacity;
+  box-shadow: 0 4px 12px rgba(1, 81, 152, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 8px;
+  font-weight: bold;
+}
+
+.fingerprintContainer {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanLineFinger {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  top: 0;
+}
+
+/* Yazılım (Hologram) */
+.hologramScreen {
+  width: 90px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(1, 81, 152, 0.15), rgba(1, 81, 152, 0.05));
+  border: 1px solid rgba(1, 81, 152, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 8px;
+  position: relative;
+  will-change: transform;
+  box-shadow: 0 0 20px rgba(1, 81, 152, 0.15);
+}
+
+.scanLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(1, 81, 152, 0.4);
+  animation: scan 2s linear infinite;
+  top: 0;
+}
+
+@keyframes scan {
+  from {
+    top: 0;
+  }
+
+  to {
+    top: 100%;
+  }
+}
+
+/* Anten / Uydu */
+.dishBase {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--gray-200), var(--gray-100));
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 2px solid var(--gray-300);
+  will-change: transform;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.dishCenter {
+  width: 20px;
+  height: 20px;
+  background: var(--primary);
+  border-radius: 50%;
+  margin-bottom: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(1, 81, 152, 0.4);
+}
+
+.dishReflector {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+
+.signalBar {
+  position: absolute;
+  bottom: -28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.barSegment {
+  width: 6px;
+  border-radius: 3px 3px 0 0;
+  background: var(--gray-300);
+  transition: background 0.3s;
+}
+
+.barSegment:nth-child(1) {
+  height: 8px;
+}
+
+.barSegment:nth-child(2) {
+  height: 13px;
+}
+
+.barSegment:nth-child(3) {
+  height: 18px;
+}
+
+.barSegment:nth-child(4) {
+  height: 23px;
+}
+
+.barSegment.active {
+  background: var(--primary);
+  box-shadow: 0 0 6px rgba(1, 81, 152, 0.4);
+}
+
+.signalWave {
+  position: absolute;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Biometric Text */
+.biometricText {
+  position: absolute;
+  bottom: -20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #22c55e;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   ZAYIF AKIM DETAYLI DEPARTMAN PROFİLİ
+   ========================================== */
+.deptSection {
+  padding: 120px 0;
+  background: white;
+}
+
+.deptGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.deptContent {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.deptTitleGroup {
+  position: relative;
+}
+
+.deptBadge {
+  color: var(--primary);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.deptMainTitle {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+}
+
+.deptMainTitle span {
+  color: var(--primary);
+}
+
+.deptTextContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.deptLead {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.deptSubText {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.faaliyetBox {
+  background: var(--bg-primary);
+  border-radius: 32px;
+  padding: 40px;
+  border-left: 6px solid var(--primary);
+  margin-top: 20px;
+}
+
+.faaliyetTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--primary);
+}
+
+/* Süreç Akış Alanı (Sade ve İnteraktif) */
+.processWrapper {
+  margin-top: 80px;
+  padding: 60px 0;
+  background: white;
+  position: relative;
+}
+
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.stepCard {
+  background: transparent;
+  padding: 40px 24px;
+  border-radius: 32px;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  border: 1px solid rgba(1, 81, 152, 0.1);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+  overflow: visible;
+  /* Badgerlar görünsün */
+}
+
+.stepCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  background: rgba(1, 81, 152, 0.02);
+  border-color: var(--primary);
+  box-shadow:
+    0 20px 60px rgba(1, 81, 152, 0.08),
+    inset 0 0 0 1px rgba(1, 81, 152, 0.1);
+}
+
+
+.stepConnector {
+  position: absolute;
+  top: 80px;
+  right: -24px;
+  width: 24px;
+  height: 3px;
+  background: rgba(1, 81, 152, 0.2);
+  z-index: 1;
+  overflow: visible;
+}
+
+.stepConnector::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary-light), var(--primary), var(--primary-light), transparent);
+  background-size: 200% 100%;
+  animation: connectionFlow 1.5s linear infinite;
+  box-shadow: 0 0 10px var(--primary);
+  filter: brightness(1.5);
+}
+
+@keyframes connectionFlow {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.screenNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 1024px) {
+  .stepConnector {
+    display: none;
+  }
+}
+
+.stepIcon {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(1, 81, 152, 0.05);
+  z-index: 2;
+}
+
+.stepCard:last-child .stepConnector {
+  display: none;
+}
+
+.stepTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.stepDesc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Hover Efektleri */
+.stepCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  background: rgba(1, 81, 152, 0.02);
+  border-color: var(--primary);
+  box-shadow:
+    0 20px 60px rgba(1, 81, 152, 0.08),
+    inset 0 0 0 1px rgba(1, 81, 152, 0.1);
+}
+
+.serviceCard:hover {
+  border-color: var(--primary);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(1, 81, 152, 0.1);
+  background: white;
+}
+
+.stepCard:hover .stepIcon {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1) translateY(-5px);
+  box-shadow:
+    0 15px 35px rgba(1, 81, 152, 0.2),
+    0 0 0 4px rgba(1, 81, 152, 0.1);
+}
+
+.stepCard:hover .stepTitle {
+  color: var(--primary);
+}
+
+/* Custom Icon Animations for Process Steps */
+.stepCard:hover svg {
+  animation: bounce 0.6s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+.stepNumber {
+  display: none;
+  /* Rakamlar kaldırıldı */
+}
+
+/* Görsel Alanı */
+.deptVisualContainer {
+  position: sticky;
+  top: 100px;
+}
+
+.deptImageWrapper {
+  position: relative;
+  height: 600px;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.12);
+  border: 8px solid white;
+}
+
+.experienceBadge {
+  position: absolute;
+  bottom: 40px;
+  right: -20px;
+  background: var(--primary);
+  color: white;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(1, 81, 152, 0.3);
+  z-index: 10;
+  text-align: center;
+}
+
+.expNumber {
+  font-size: 2.5rem;
+  font-weight: 900;
+  display: block;
+  line-height: 1;
+}
+
+.expText {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   CTA BÖLÜMÜ
+   ========================================== */
+.ctaSection {
+  padding: 80px 0 100px;
+  background: var(--bg-primary);
+}
+
+.ctaBox {
+  background: var(--primary);
+  border-radius: 40px;
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(1, 81, 152, 0.2);
+}
+
+.ctaBox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.ctaBox::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 1280px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bentoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bentoGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .bentoItem {
+    height: 140px;
+  }
+
+  .bentoLarge {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 200px;
+  }
+
+  .bentoMedium {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 160px;
+  }
+
+  .hero {
+    padding: 130px 0 70px;
+  }
+
+  .ctaBox {
+    padding: 50px 30px;
+  }
+
+  .serviceCard {
+    padding: 36px 28px;
+    min-height: auto;
+  }
+}
+
+/* ==========================================
+   GLOBAL CABLE BACKGROUND
+   ========================================== */
+.globalCableBackground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  /* Üstte kalsın ki beyaz arka planlar kapatmasın */
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+/* ==========================================
+   PROCESS CABLE ANIMATION
+   ========================================== */
+.cableContainer {
+  position: absolute;
+  top: 55%;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cableSvg {
+  width: 100%;
+  height: 100%;
+}

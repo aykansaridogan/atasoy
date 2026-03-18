@@ -149,7 +149,7 @@ const Hero = () => {
                   }}
                   transition={{ duration: 1.5, ease: "easeOut" }}
                 >
-                  <Image src={slide.image} alt="" fill className={styles.bgImg} priority />
+                  <Image src={slide.image} alt={slide.title} fill className={styles.bgImg} priority />
                 </motion.div>
                 <div className={styles.overlay}></div>
               </div>
@@ -169,7 +169,7 @@ const Hero = () => {
                             <div className={styles.logoCircle}>
                               <Image 
                                 src={slide.logo!} 
-                                alt="" 
+                                alt={`${slide.badge} Logo`} 
                                 width={160} 
                                 height={160} 
                                 quality={100}

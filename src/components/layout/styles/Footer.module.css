@@ -24,7 +24,8 @@
 
 .logoImg {
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  transition: all 0.4s ease;
+  filter: brightness(0) saturate(100%) invert(21%) sepia(91%) saturate(1637%) hue-rotate(196deg) brightness(89%) contrast(100%);
 }
 
 .brandDesc {
