@@ -1,29 +1,23 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./styles/Brands.module.css";
 
-const brands = [
-  { name: "Global Fire", logo: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/09/global-150x150.png" },
-  { name: "Luxriot", logo: "https://www.luxriot.com/wp-content/uploads/2016/09/bottomLogoSVF.svg" },
-  { name: "Biges", logo: "https://bsign.com.tr/img/logolar/biges-logo.png" },
-  { name: "Bosch", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Bosch-logo.svg/1280px-Bosch-logo.svg.png" },
-  { name: "Zavio", logo: "https://camera-sdk.com/attachments/6727/How_to_connect_to_your_Zavio_IP_camera.png" },
-  { name: "Digitus", logo: "https://digitusg.com/wp-content/uploads/2025/07/digitus-logonew-2.png" },
-  { name: "Zyxel", logo: "https://upload.wikimedia.org/wikipedia/commons/d/df/Zyxel_Logo.png" },
-  { name: "Hikvision", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Hikvision_logo.svg/3840px-Hikvision_logo.svg.png" },
-  { name: "Dahua", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Dahua_Technology_logo.svg/1280px-Dahua_Technology_logo.svg.png" },
-  { name: "Panasonic", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Panasonic_logo_%28Blue%29.svg/1280px-Panasonic_logo_%28Blue%29.svg.png" },
-  { name: "Karel", logo: "https://bayi.karel.cloud/static/assets/media/logos/karel-logo.png" },
-  { name: "Akınsoft", logo: "https://www.akinsoft.com.tr/logo/images/akinsoft_daire_logo/akinsoft_daire_logo_2.png" },
-  { name: "Sunny", logo: "https://www.sunny.com.tr/wp-content/uploads/2020/07/sunny-logo.png" }
-];
-
 const Brands = () => {
+  const [brandsData, setBrandsData] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.brands) setBrandsData(data.brands);
+      });
+  }, []);
+
   const [brandRef, brandApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -72,7 +66,7 @@ const Brands = () => {
           </button>
           <div className={styles.brandEmbla} ref={brandRef}>
             <div className={styles.brandEmblaContainer}>
-              {brands.map((brand, idx) => (
+              {brandsData.map((brand: any, idx: number) => (
                 <div key={idx} className={styles.brandSlide}>
                   <div className={styles.brandLogoInner}>
                     <Image src={brand.logo} alt={brand.name} width={180} height={70} style={{ objectFit: "contain" }} />

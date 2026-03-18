@@ -1,0 +1,278 @@
+{
+  "hero": [
+    {
+      "id": 1,
+      "badge": "Teknoloji & Güvenlik Çözümleri",
+      "title": "Geleceğin Güvenlik",
+      "titleAccent": "Altyapısını",
+      "titleSuffix": "Kuruyoruz",
+      "description": "Zayıf akım sistemlerinden kurumsal yazılım çözümlerine kadar endüstriyel standartlarda profesyonel hizmet sunuyoruz.",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
+      "ctaText": "Hizmetlerimizi Keşfedin",
+      "ctaLink": "/hizmetler",
+      "type": "standard"
+    },
+    {
+      "id": 2,
+      "badge": "Akınsoft Kütahya Bölge Bayi",
+      "title": "Akınsoft Yazılım",
+      "titleAccent": "Çözümleriyle",
+      "titleSuffix": "Tanışın",
+      "description": "İşletmenizi dijital dünyaya taşıyan ERP ve otomasyon sistemleri. ATS güvencesiyle sınırsız destek ve yerinde kurulum hizmeti.",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
+      "logo": "https://atasoyelektronik.com.tr/wp-content/uploads/2018/09/akinsoft_logo_daire.png",
+      "ctaText": "Yazılımları İnceleyin",
+      "ctaLink": "/hizmetler/yazilim",
+      "type": "partner"
+    },
+    {
+      "id": 3,
+      "badge": "Biges Güvenli Hayat Ortağı",
+      "title": "Güvenli ve Konforlu",
+      "titleAccent": "Yaşam",
+      "titleSuffix": "Çözümleri",
+      "description": "Akıllı ve entegreli sistemlerle yaşam alanlarınızı daha güvenli hale getiriyoruz. Biges teknolojisi ve ATS tecrübesiyle.",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
+      "logo": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/03/biges-logo2.png",
+      "ctaText": "Sistemleri İnceleyin",
+      "ctaLink": "/hizmetler",
+      "type": "partner"
+    },
+    {
+      "id": 4,
+      "badge": "Karel Yetkili Satıcı & Servis",
+      "title": "İletişimde Kesintisiz",
+      "titleAccent": "Çözümler",
+      "titleSuffix": "Sunuyoruz",
+      "description": "Türkiye'de 700.000+ İşletme, Dünya'da 12 Milyon+ Kişinin İletişimini Karel ve ATS Güvencesiyle Sağlıyoruz.",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
+      "logo": "https://bayi.karel.cloud/static/assets/media/logos/karel-logo.png",
+      "ctaText": "Çözümleri İnceleyin",
+      "ctaLink": "/hizmetler",
+      "type": "partner"
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "Proje Çalışmaları",
+      "desc": "Endüstriyel ve kurumsal projeleriniz için profesyonel projelendirme ve mühendislik hizmetleri.",
+      "link": "/hizmetler/proje",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Yazılım & Entegre",
+      "desc": "İşyerlerinizde ihtiyaç duyduğunuz yazılım ve paket programlarla zamandan tasarruf edin, akınsoft ile her alana uygun programlarımıza göz atın..",
+      "link": "/hizmetler/yazilim",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Yüz Yüze Teknoloji",
+      "desc": "Teknolojik dönüşüm yolculuğunuzda yerinde danışmanlık ve direkt teknik destekle her an yanınızdayız.",
+      "link": "/hizmetler/teknoloji",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Geleceği Görüyoruz",
+      "desc": "Yapay zeka analizli görüntüleme ve akıllı şehir altyapılarıyla yarının güvenliğini bugünden inşa ediyoruz.",
+      "link": "/hizmetler/gelecek",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Okul Yolu",
+      "desc": "Okul Yolu ile Velilerin İçi Rahat! Akıllı takip sistemleriyle öğrencilerin güvenliğini sağlıyoruz.",
+      "link": "/hizmetler/güvenlik",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
+    }
+  ],
+  "brands": [
+    { "id": 1, "name": "Global Fire", "logo": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/09/global-150x150.png" },
+    { "id": 2, "name": "Luxriot", "logo": "https://www.luxriot.com/wp-content/uploads/2016/09/bottomLogoSVF.svg" },
+    { "id": 3, "name": "Biges", "logo": "https://bsign.com.tr/img/logolar/biges-logo.png" },
+    { "id": 4, "name": "Bosch", "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Bosch-logo.svg/1280px-Bosch-logo.svg.png" },
+    { "id": 5, "name": "Karel", "logo": "https://bayi.karel.cloud/static/assets/media/logos/karel-logo.png" },
+    { "id": 6, "name": "Akınsoft", "logo": "https://www.akinsoft.com.tr/logo/images/akinsoft_daire_logo/akinsoft_daire_logo_2.png" }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "category": "Kurumsal",
+      "title": "Atasoy Teknoloji’den 30. Yıla Özel Yeni Vizyon ve Güvenlik Çözümleri",
+      "date": "18 Mart 2024",
+      "excerpt": "1992’den bugüne süregelen teknoloji yolculuğumuzda, müşterilerimize daha güvenli bir gelecek sunmak için yeni nesil çözümlerimizi duyuruyoruz.",
+      "image": "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/cozum_odakli_ol_-1024x427.jpg"
+    }
+  ],
+  "stats": [
+    { "id": 1, "num": "43", "label": "TAMAMLANAN PROJELER" },
+    { "id": 2, "num": "7", "label": "DEVAM EDEN PROJELER" },
+    { "id": 3, "num": "89", "label": "ÇALIŞILAN KAMU KURUMLARI" },
+    { "id": 4, "num": "102", "label": "ÇALIŞILAN ÖZEL SEKTÖR" }
+  ],
+  "about": {
+    "hero": {
+      "badge": "Kurumsal Mirasımız",
+      "title": "Geleceği Güvenle Tasarlıyoruz",
+      "image": "/images/about-hero.png"
+    },
+    "history": {
+      "heading": "Köklü Geçmiş, Modern Gelecek",
+      "p1": "Atasoy Teknoloji Sistemleri 1992 yılında Uğur ATASOY ve Mustafa ATASOY tarafından teknik servis ve seslendirme sistemleri üzerine Atasoy Elektronik olarak kurulmuştur.",
+      "p2": "Firmamız kısa sürede kalitesi ve bilgisiyle kendisini kanıtlamış olup, kalite ve güvenin değişmez adresi olmuştur.",
+      "highlight": "Güvenlik sektöründeki ilk adımlarını ise 2000’li yılların ortalarında atarak kendisinden sıkça söz ettirmiş, kalite ve güven denince akla gelen ilk ve tek adres olmuştur."
+    },
+    "milestones": [
+      { "year": 1992, "title": "Kuruluş", "desc": "Atasoy Elektronik olarak temeller atıldı." },
+      { "year": 2000, "title": "Simav'da Bir İlk", "desc": "Hem satış hem servis sağlayan tek firma başarısı." },
+      { "year": 2010, "title": "Markalaşma", "desc": "ATS adıyla kurumsal vizyon genişletildi." },
+      { "year": "2023", "title": "Modern Teknoloji", "desc": "Zayıf akım ve yazılım alanlarında bölge liderliği." }
+    ]
+  },
+  "servicesPage": {
+    "hero": { "badge": "Hizmet Alanlarımız", "title": "Hizmet Verdiğimiz Alanlar", "desc": "Uzman kadromuz ve dünya markası çözüm ortaklarımızla teknoloji dünyasında yanınızdayız." },
+    "about": {
+      "badge": "Departman Profili",
+      "title": "Zayıf Akım ve Yapısal Kablolama",
+      "p1": "Kent yaşamının ihtiyaçlarına kesin çözümler üretmek için kurulduk.",
+      "p2": "Uzman bir kadro ve yeni bir vizyonla faaliyetlerimizi sürdürüyoruz.",
+      "faaliyetTitle": "Faaliyet Alanlarımız",
+      "faaliyetDesc": "Güvenlik ve iletişim altyapılarını uçtan uca tasarlıyoruz.",
+      "experience": "32+"
+    },
+    "yazilim": { "badge": "Yazılım Çözümleri", "title": "Daha Akıllı İş Süreçleri", "desc": "ERP ve otomasyon çözümleriyle verimliliğinizi artırıyoruz." },
+    "process": [
+      { "id": 1, "title": "Keşif", "desc": "Yerinde analiz ve ihtiyaç tespiti." },
+      { "id": 2, "title": "Teklif", "desc": "Şeffaf maliyet ve uygun çözümler." },
+      { "id": 3, "title": "Üretim", "desc": "Projenize özel hazırlık süreci." },
+      { "id": 4, "title": "Montaj", "desc": "Profesyonel teknik kurulum." },
+      { "id": 5, "title": "Destek", "desc": "7/24 Teknik destek ve bakım." }
+    ]
+  },
+  "partners": {
+    "akinsoft": {
+      "badge": "Akınsoft Kütahya Bölge Bayi",
+      "title": "“Türkiye’nin Vizyonu” Biz AKINSOFT'uz",
+      "desc": "Akınsoft'un Kütahya Bölge Bayisi olarak her sektöre hitap eden yazılım çözümleri sunuyoruz.",
+      "visions": [
+        { "year": "2000", "task": "Ülkemizde yazılım bilincini yaymak." },
+        { "year": "2005", "task": "İlk robotik Ar-Ge çalışmaları." },
+        { "year": "2010", "task": "Küresel pazara Wolvox ERP ile açılmak." },
+        { "year": "2015", "task": "Yapay zeka ve robot fabrikası." },
+        { "year": "2023", "task": "Yüksek teknoloji ile devrimsel vizyonlar." }
+      ],
+      "solutions": [
+        { "title": "WOLVOX ERP", "desc": "Tüm iş süreçlerinizi tek merkezden yönetin." },
+        { "title": "Sektörel Yazılımlar", "desc": "30'dan fazla sektöre özel entegre çözümler." },
+        { "title": "Web Çözümleri", "desc": "E-Ticaret ve B2B entegrasyonları." }
+      ]
+    },
+    "biges": {
+      "badge": "Biges Güvenli Hayat Ortağı",
+      "title": "Geleceğin Güvenlik Teknolojileri",
+      "desc": "En ileri güvenlik teknolojilerini Kütahya ile buluşturuyoruz.",
+      "solutions": [
+        { "title": "Hybrone Entegrasyonu", "desc": "Akıllı ev ve güvenlik platformu." },
+        { "title": "Gelişmiş Kamera", "desc": "4K çözünürlük ve akıllı analizler." },
+        { "title": "Akıllı Alarm", "desc": "Mobil uygulama destekli alarm çözümleri." }
+      ],
+      "security": [
+        { "title": "Video Analiz", "desc": "Yapay zeka destekli yüz ve nesne tespiti." },
+        { "title": "Plaka Tanıma", "desc": "Yüksek doğruluk oranlı plaka okuma." },
+        { "title": "Geçiş Kontrol", "desc": "Turnike ve biyometrik çözümler." }
+      ]
+    },
+    "karel": {
+      "badge": "Karel Yetkili Satıcı & Servis",
+      "title": "İletişim Çözümlerinde Dünya Markası",
+      "desc": "Karel santral sistemlerinde uzman teknik servis ve satış desteği sunuyoruz.",
+      "solutions": [
+        { "title": "Bulut Santral", "desc": "Esnek ve ekonomik iletişim altyapısı." },
+        { "title": "IP Telefon", "desc": "Yeni nesil IP tabanlı telefon setleri." },
+        { "title": "Çağrı Merkezi", "desc": "Profesyonel müşteri memnuniyet altyapıları." },
+        { "title": "Mobil İletişim", "desc": "Dahili numaranızı cepte taşıma çözümü." }
+      ],
+      "services": [
+        { "title": "Uzman Teknik Servis", "desc": "Karel sertifikalı servis ve onarım." },
+        { "title": "Projelendirme", "desc": "Anahtar teslim santral kurulumu." },
+        { "title": "Eğitim & Danışmanlık", "desc": "Sistem optimizasyon ve kullanıcı eğitimi." }
+      ]
+    }
+  },
+  "references": [
+    {
+      "id": 1,
+      "category": "otel",
+      "title": "Gülümser Hatun Termal Otel",
+      "image": "https://www.gulumserhatun.com/img/content/517353534e.jpg?fit=crop&s=4ff09ab2eb7e57c8a0990bbabd6384fb",
+      "location": "Kütahya Merkez",
+      "desc": "86 dönüm arazi üzerine kurulu dev tesisin tüm teknolojik altyapısı, PTS'den çağrı merkezine kadar anahtar teslim tarafımızca tamamlanmıştır.",
+      "tags": ["PTS", "Network", "Santral"],
+      "sticker": "PREMIUM PROJE"
+    },
+    {
+      "id": 2,
+      "category": "saglik",
+      "title": "Özel Kütahya Hastanesi",
+      "image": "https://www.tutap.com.tr/upload/tanitimlar/1345121312325a.jpg",
+      "location": "Kütahya Merkez",
+      "desc": "Akıllı hastane konseptiyle tüm iletişim altyapısı ve Eskişehir ofisi ile entegre IP santral çözümleri kurulmuştur.",
+      "tags": ["IP Santral", "Çağrı Merkezi"],
+      "sticker": "SAĞLIK SEKTÖRÜ"
+    },
+    {
+      "id": 3,
+      "category": "kamu",
+      "title": "Milli Eğitim Müdürlüğü",
+      "image": "https://kutahya.meb.gov.tr/meb_iys_dosyalar/2018_07/02104429_IMG_5039.jpg",
+      "location": "Kütahya Merkez",
+      "desc": "Yeni hizmet binası telefon santral sistemi Karel markasıyla modern iletişim standartlarında kurulmuştur.",
+      "tags": ["Karel Santral", "Ofis İletişim"],
+      "sticker": "KAMU ÇÖZÜMÜ"
+    },
+    {
+      "id": 4,
+      "category": "kamu",
+      "title": "İş Kurumu (İŞKUR)",
+      "image": "https://kutahyaeksprescom.teimg.com/crop/1280x720/kutahyaekspres-com/wp/uploads/2023/10/kutahya-is-kur.jpg",
+      "location": "Kütahya / Merkez",
+      "desc": "Kiosklardan yangın sistemlerine, toplantı salonu seslendirmesinden network altyapısına kadar tüm donanım sağlanmıştır.",
+      "tags": ["Network", "Seslendirme", "Güvenlik"],
+      "sticker": "KURUMSAL"
+    },
+    {
+      "id": 5,
+      "category": "kamu",
+      "title": "Tavşanlı Belediyesi",
+      "image": "https://kutahyaeksprescom.teimg.com/crop/1280x720/kutahyaekspres-com/wp/uploads/2023/08/tavsanli-belediyesi.jpg",
+      "location": "Tavşanlı",
+      "desc": "Belediye hizmet binası yangın santrali ve gelişmiş geçiş kontrol sistemleri projeleri anahtar teslim yapılmıştır.",
+      "tags": ["Yangın Sistemi", "Geçiş Kontrol"],
+      "sticker": "YEREL YÖNETİM"
+    },
+    {
+      "id": 6,
+      "category": "egitim",
+      "title": "Özel İsabet Okulları",
+      "image": "https://tavsiyemiz.com/uploads/service-cover/ozel-kutahya-isabet-okullari-1828390739041528.webp",
+      "location": "Kütahya Çamlıca",
+      "desc": "Okul binası güvenlik altyapısı ve çok amaçlı salon teknolojik donanımları uzman kadromuzca yapılmıştır.",
+      "tags": ["Güvenlik", "Salon Donanım"],
+      "sticker": "EĞİTİM DESTEK"
+    }
+  ],
+  "referenceCategories": [
+    { "id": "kamu", "label": "KAMU KURUMLARI" },
+    { "id": "otel", "label": "OTEL & TURİZM" },
+    { "id": "saglik", "label": "SAĞLIK" },
+    { "id": "egitim", "label": "EĞİTİM" }
+  ],
+  "contact": {
+    "phone": "+90 (274) 333 0 287",
+    "email": "bilgi@atasoyelektronik.com.tr",
+    "address": "Cumhuriyet Cad. No:123, Kütahya"
+  }
+}

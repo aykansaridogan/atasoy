@@ -1,147 +1,168 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
-    ShieldCheck, 
+    Shield, 
     Video, 
-    Lock, 
-    Network, 
-    Microchip, 
-    Activity, 
-    CheckCircle2,
-    ArrowRight
+    Cpu, 
+    ArrowRight, 
+    Fingerprint, 
+    Eye,
+    Bell,
+    Cloud
 } from 'lucide-react';
-import styles from '../Partner.module.css';
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.15,
-            delayChildren: 0.2
-        }
-    }
-};
-
-const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-        opacity: 1, 
-        y: 0, 
-        transition: { duration: 0.8, ease: [0.23, 1, 0.32, 1] as any } 
-    }
-};
-
-const features = [
-    { title: "IP Kamera Sistemleri", desc: "En gelişmiş görüntüleme teknolojileri ile 7/24 kesintisiz güvenlik.", icon: <Video size={30} /> },
-    { title: "Geçiş Kontrol", desc: "Yüz tanıma, parmak izi ve kartlı geçiş sistemleri ile tam denetim.", icon: <Lock size={30} /> },
-    { title: "Akıllı Şehir Çözümleri", desc: "Şehirlerin güvenliği ve verimliliği için yeni nesil IoT altyapıları.", icon: <Network size={30} /> },
-];
+import styles from './Biges.module.css';
 
 export default function BigesPage() {
+    const [content, setContent] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch('/api/content')
+            .then(res => res.json())
+            .then(data => {
+                setContent(data.partners?.biges || {});
+                setLoading(false);
+            });
+    }, []);
+
+    if (loading) return <div className={styles.loading}>Sistem Hazırlanıyor...</div>;
+
     return (
-        <div className={styles.partnerPage}>
-            {/* ── HERO ── */}
+        <div className={styles.bigesPage}>
+            {/* ── IMMERSIVE HERO (Slide DOWN) ── */}
             <section className={styles.hero}>
                 <div className={styles.container}>
                     <motion.div 
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        className={styles.heroContent}
+                        initial={{ opacity: 0, y: -50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                    >
+                        <span className={styles.badge}>{content.badge}</span>
+                        <h1 className={styles.title}>
+                            {content.title?.split(' ').slice(0, 2).join(' ')} <br />
+                            <span className={styles.accent}>{content.title?.split(' ').slice(2).join(' ')}</span>
+                        </h1>
+                        <p className={styles.description}>{content.desc}</p>
+                        
+                        <div className={styles.heroStats}>
+                            <div className={styles.statItem}>
+                                <span className={styles.statVal}>Biges 365</span>
+                                <span className={styles.statLabel}>Bulut Altyapı</span>
+                            </div>
+                            <div className={styles.statItem}>
+                                <span className={styles.statVal}>Hybrone</span>
+                                <span className={styles.statLabel}>Akıllı Entegrasyon</span>
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ── SOLUTIONS BENTO GRID (Slide UP Cards) ── */}
+            <section className={styles.solutionsArea}>
+                <div className={styles.container}>
+                    <div className={styles.gridHeader}>
+                        <motion.h3 
+                            initial={{ opacity: 0, y: 30 }} 
+                            whileInView={{ opacity: 1, y: 0 }} 
+                            viewport={{ once: true }}
+                        >
+                            Bütünleşik Güvenlik Teknolojileri
+                        </motion.h3>
+                        <p>Biges gücüyle her alanda üstün koruma çözümleri sunuyoruz.</p>
+                    </div>
+
+                    <div className={styles.bentoGrid}>
+                        {content.solutions?.map((s: any, i: number) => (
+                            <motion.div 
+                                key={i}
+                                className={styles.bentoItem}
+                                initial={{ opacity: 0, y: 60 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.1, duration: 0.8 }}
+                            >
+                                <div className={styles.cardIcon}>
+                                    {i === 0 ? <Cloud size={30} /> : i === 1 ? <Video size={30} /> : <Bell size={30} />}
+                                </div>
+                                <h4>{s.title}</h4>
+                                <p>{s.desc}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── SECURITY ANALYSIS (Slide IN) ── */}
+            <section className={styles.securityArea}>
+                <div className={styles.container}>
+                    <div className={styles.securityGrid}>
+                        <motion.div 
+                            className={styles.securityText}
+                            initial={{ opacity: 0, x: -50 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                        >
+                            <h3>Kusursuz Analizler ve Takip</h3>
+                            <p>Yapay zeka algoritmaları ile donatılmış yeni nesil güvenlik altyapıları ile Kütahya'nın en güvenli sistemlerini kuruyoruz.</p>
+                            
+                            <ul className={styles.featureList}>
+                                {content.security?.map((feat: any, i: number) => (
+                                    <motion.li 
+                                        key={i}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: i * 0.1 }}
+                                    >
+                                        <div className={styles.checkIcon}>
+                                            {i === 0 ? <Eye size={20} /> : i === 1 ? <Cpu size={20} /> : <Fingerprint size={20} />}
+                                        </div>
+                                        <div>
+                                            <strong>{feat.title}</strong>
+                                            <p>{feat.desc}</p>
+                                        </div>
+                                    </motion.li>
+                                ))}
+                            </ul>
+                        </motion.div>
+                        <motion.div 
+                            className={styles.securityVisual}
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                        >
+                            <div className={styles.visualBox}>
+                                <div className={styles.scanLine} />
+                                <Shield size={180} color="#3b82f6" opacity={0.1} />
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── ULTIMATE CTA (Slide UP) ── */}
+            <section className={styles.ctaBottom}>
+                <div className={styles.container}>
+                    <motion.div 
+                        className={styles.ctaBox}
+                        initial={{ opacity: 0, y: 60 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <span className={styles.badge} style={{ color: '#0ea5e9', background: 'rgba(14, 165, 233, 0.08)' }}>Biges Proje Ortağı</span>
-                        <h1 className={styles.title}>
-                            Geleceğin Güvenlik <br /><span>Teknolojileri</span>
-                        </h1>
-                        <p className={styles.desc}>
-                            Atasoy Teknoloji ve Biges iş birliği ile işletmeniz ve şehriniz için 
-                            uçtan uca profesyonel güvenlik ve zayıf akım çözümleri sunuyoruz.
-                        </p>
+                        <h2>Eviniz ve İş Yeriniz İçin En İyisi</h2>
+                        <p>Size özel güvenlik projesi için bugün bizimle iletişime geçin.</p>
+                        <Link href="/iletisim" className={styles.primaryBtn}>
+                            Ücretsiz Keşif Başlat <ArrowRight size={20} />
+                        </Link>
                     </motion.div>
                 </div>
-            </section>
-
-            {/* ── CONTENT ── */}
-            <section className={styles.container}>
-                <div className={styles.contentGrid}>
-                    <motion.div 
-                        className={styles.imageBox}
-                        initial={{ opacity: 0, x: -40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        style={{ borderLeft: '6px solid #0ea5e9' }}
-                    >
-                        <ShieldCheck size={120} className="text-sky-500 opacity-20" />
-                    </motion.div>
-
-                    <motion.div 
-                        className={styles.textBlock}
-                        initial={{ opacity: 0, x: 40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <h2>Profesyonel Güvence</h2>
-                        <p>
-                            30 yılı aşkın tecrübesiyle güvenlik sektörünün lideri olan Biges'in proje ortağı olarak, 
-                            donanımdan yazılıma kadar her bileşeni titizlikle planlıyoruz.
-                        </p>
-                        <ul className="flex flex-col gap-4 mt-8">
-                            <li className="flex items-center gap-3 font-bold text-slate-700">
-                                <CheckCircle2 className="text-sky-500" size={20} /> Entegre Zayıf Akım Sistemleri
-                            </li>
-                            <li className="flex items-center gap-3 font-bold text-slate-700">
-                                <CheckCircle2 className="text-sky-500" size={20} /> Proje Bazlı Özel Mühendislik
-                            </li>
-                            <li className="flex items-center gap-3 font-bold text-slate-700">
-                                <CheckCircle2 className="text-sky-500" size={20} /> Uzman Teknik Destek Ağı
-                            </li>
-                        </ul>
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* ── FEATURES ── */}
-            <section className={styles.container}>
-                <motion.div 
-                    className={styles.featureGrid}
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                >
-                    {features.map((f, i) => (
-                        <motion.div 
-                            key={i} 
-                            className={styles.featureCard}
-                            variants={itemVariants}
-                            whileHover={{ y: -10, borderColor: '#0ea5e9' }}
-                        >
-                            <div className={styles.icon} style={{ color: '#0ea5e9' }}>{f.icon}</div>
-                            <h4>{f.title}</h4>
-                            <p>{f.desc}</p>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </section>
-
-            {/* ── CTA ── */}
-            <section className={styles.container}>
-                <motion.div 
-                    className={styles.cta} 
-                    style={{ background: '#0ea5e9' }}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                >
-                    <h3 className="text-white">Projeniz İçin Teklif Alın</h3>
-                    <p className="text-sky-100 mb-8 max-w-xl mx-auto font-medium">Biges teknolojileriyle donatılmış pürüzsüz bir altyapı için uzmanımızla görüşün.</p>
-                    <Link href="/iletisim" className={styles.btn} style={{ color: '#0ea5e9' }}>
-                        Ücretsiz Keşif Talebi
-                    </Link>
-                </motion.div>
             </section>
         </div>
     );

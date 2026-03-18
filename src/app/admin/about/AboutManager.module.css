@@ -1,0 +1,40 @@
+.container { padding: 0; }
+.grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; }
+.mainCard, .sideCard { background: white; border-radius: 40px; padding: 40px; border: 1px solid #f1f5f9; box-shadow: 0 10px 40px rgba(0,0,0,0.02); }
+.cardHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid #f1f5f9; padding-bottom: 20px; }
+.cardHeader h2 { font-size: 1.5rem; font-weight: 950; color: #015198; margin-left: 15px; }
+.cardHeader svg { color: #3b82f6; }
+
+.form { display: flex; flex-direction: column; gap: 20px; }
+.fieldGroup { display: flex; flex-direction: column; gap: 8px; }
+.fieldGroup label { font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1px; padding-left: 10px; }
+.fieldGroup input, .fieldGroup textarea { padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-weight: 700; outline: none; transition: 0.3s; }
+.fieldGroup input:focus, .fieldGroup textarea:focus { border-color: #3b82f6; background: white; }
+
+.saveBtn { background: #015198; color: white; border: none; padding: 14px 24px; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center; transition: 0.3s; margin-top: 10px; }
+.saveBtn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(1,81,152,0.2); }
+
+.addBtn { background: #f1f5f9; color: #64748b; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.addBtn:hover { background: #e2e8f0; color: #1e293b; }
+
+.milestoneList { display: flex; flex-direction: column; gap: 12px; }
+.mileItem { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px 20px; border-radius: 18px; }
+.mileYear { font-size: 0.75rem; font-weight: 950; color: #3b82f6; font-family: 'Outfit', sans-serif; }
+.mileInfo h3 { font-size: 1rem; font-weight: 850; color: #1e293b; }
+.mileActions { display: flex; gap: 5px; }
+.mileActions button { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; background: white; color: #64748b; }
+.mileActions button.delete { color: #ef4444; background: #fee2e2; }
+
+.modalOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(10px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { background: white; width: 100%; max-width: 500px; border-radius: 32px; padding: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+.modalHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.modalHeader h3 { font-size: 1.5rem; font-weight: 950; color: #015198; }
+.modalHeader button { background: none; border: none; cursor: pointer; color: #94a3b8; }
+.modalBody { display: flex; flex-direction: column; gap: 20px; }
+.inputGroup { display: flex; flex-direction: column; gap: 6px; }
+.inputGroup label { font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; }
+.inputGroup input, .inputGroup textarea { padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-weight: 700; outline: none; transition: 0.3s; }
+
+@media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; }
+}

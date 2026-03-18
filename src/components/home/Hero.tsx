@@ -8,73 +8,36 @@ import { ArrowRight, Sparkles, ShieldCheck, Zap } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import styles from './styles/Hero.module.css';
 
-const slides = [
-  {
-    id: 1,
-    badge: "Teknoloji & Güvenlik Çözümleri",
-    title: "Geleceğin Güvenlik",
-    titleAccent: "Altyapısını",
-    titleSuffix: "Kuruyoruz",
-    description: "Zayıf akım sistemlerinden kurumsal yazılım çözümlerine kadar endüstriyel standartlarda profesyonel hizmet sunuyoruz.",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
-    ctaPrimary: { text: "Hizmetlerimizi Keşfedin", link: "/hizmetler" },
-    icon: <ShieldCheck size={20} />,
-    type: "standard"
-  },
-  {
-    id: 2,
-    badge: "Akınsoft Kütahya Bölge Bayi",
-    title: "Akınsoft Yazılım",
-    titleAccent: "Çözümleriyle",
-    titleSuffix: "Tanışın",
-    description: "İşletmenizi dijital dünyaya taşıyan ERP ve otomasyon sistemleri. ATS güvencesiyle sınırsız destek ve yerinde kurulum hizmeti.",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
-    logo: "https://atasoyelektronik.com.tr/wp-content/uploads/2018/09/akinsoft_logo_daire.png",
-    ctaPrimary: { text: "Yazılımları İnceleyin", link: "/hizmetler/yazilim" },
-    icon: <Zap size={20} />,
-    type: "partner"
-  },
-  {
-    id: 3,
-    badge: "Biges Güvenli Hayat Ortağı",
-    title: "Güvenli ve Konforlu",
-    titleAccent: "Yaşam",
-    titleSuffix: "Çözümleri",
-    description: "Akıllı ve entegreli sistemlerle yaşam alanlarınızı daha güvenli hale getiriyoruz. Biges teknolojisi ve ATS tecrübesiyle.",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
-    logo: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/03/biges-logo2.png",
-    ctaPrimary: { text: "Sistemleri İnceleyin", link: "/hizmetler" },
-    icon: <Sparkles size={20} />,
-    type: "partner"
-  },
-  {
-    id: 4,
-    badge: "Karel Yetkili Satıcı & Servis",
-    title: "İletişimde Kesintisiz",
-    titleAccent: "Çözümler",
-    titleSuffix: "Sunuyoruz",
-    description: "Türkiye'de 700.000+ İşletme, Dünya'da 12 Milyon+ Kişinin İletişimini Karel ve ATS Güvencesiyle Sağlıyoruz.",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg",
-    logo: "https://www.voipteknoloji.com/wp-content/uploads/2017/03/KAREL-IP-SANTRAL-VE-TELEFON-LOGO.png",
-    ctaPrimary: { text: "Çözümleri İnceleyin", link: "/hizmetler" },
-    icon: <Zap size={20} />,
-    type: "partner"
-  }
-];
-
 const Hero = () => {
+  const [slides, setSlides] = useState<any[]>([]);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 80 });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [progress, setProgress] = useState(0);
 
+  useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.hero) {
+          // Map icons back to the dynamic data
+          const mapped = data.hero.map((s: any) => ({
+            ...s,
+            ctaPrimary: { text: s.ctaText, link: s.ctaLink },
+            icon: s.type === 'partner' ? <Zap size={20} /> : <ShieldCheck size={20} />
+          }));
+          setSlides(mapped);
+        }
+      });
+  }, []);
+
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
-    setProgress(0); // Reset progress on manual change
+    setProgress(0); 
   }, [emblaApi]);
 
   useEffect(() => {
-    if (!emblaApi) return;
+    if (!emblaApi || slides.length === 0) return;
     onSelect();
     emblaApi.on('select', onSelect);
     
@@ -86,10 +49,10 @@ const Hero = () => {
         }
         return prev + 1;
       });
-    }, 80); // 8 seconds total (80ms * 100)
+    }, 80); 
     
     return () => clearInterval(interval);
-  }, [emblaApi, onSelect]);
+  }, [emblaApi, onSelect, slides]);
 
   const splitTitle = (text: string) => text.split(" ");
 

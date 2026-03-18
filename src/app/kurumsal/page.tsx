@@ -6,12 +6,15 @@ import { motion } from 'framer-motion';
 import styles from './About.module.css';
 
 export default function KurumsalPage() {
-  const years = [
-    { year: 1992, title: "Kuruluş", desc: "Uğur ATASOY ve Mustafa ATASOY tarafından teknik servis ve seslendirme sistemleri üzerine Atasoy Elektronik olarak temeller atıldı." },
-    { year: 2000, title: "Simav'da Bir İlk", desc: "Elektronik ürün satışı ve servisliği anlamında; Kütahya Simav'da hem satış hem servis sağlayan tek firma başarısı." },
-    { year: 2010, title: "ATS Kurumsallaşma", desc: "ATS (Atasoy Teknoloji Sistemleri) adıyla kurumsallaşma ve markalaşma yolunda dev bir adım atıldı." },
-    { year: "2010+", title: "Geleceğin Teknolojisi", desc: "Zayıf akım, yapısal kablolama, güvenlik ve ERP yazılım alanlarında uzman kadro ile sektöre yön verilmeye başlandı." }
-  ];
+  const [data, setData] = React.useState<any>(null);
+
+  React.useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(d => {
+        if (d.about) setData(d.about);
+      });
+  }, []);
 
   const variants = {
     hidden: { opacity: 0, y: 30 },
@@ -27,6 +30,8 @@ export default function KurumsalPage() {
       }
     }
   };
+
+  if (!data) return null;
 
   return (
     <div className={styles.aboutPage}>
@@ -59,7 +64,7 @@ export default function KurumsalPage() {
             className="w-full h-full relative"
           >
             <Image 
-              src="/images/about-hero.png" 
+              src={data.hero.image} 
               alt="Atasoy Teknoloji Sistemleri Kurumsal Sayfa Görseli" 
               fill 
               className={styles.heroImg} 
@@ -75,7 +80,7 @@ export default function KurumsalPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            Kurumsal Mirasımız
+            {data.hero.badge}
           </motion.span>
           <motion.h1 
             className={styles.heroTitle}
@@ -83,7 +88,7 @@ export default function KurumsalPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
-            Geleceği Güvenle <br /><span>Tasarlıyoruz</span>
+            {data.hero.title}
           </motion.h1>
           <motion.p 
             className={styles.historyPara}
@@ -106,12 +111,12 @@ export default function KurumsalPage() {
             viewport={{ once: false, margin: "-100px" }}
             variants={variants}
           >
-            <h2 className={styles.historyHeading}>Köklü Geçmiş, <br /><span>Modern Gelecek</span></h2>
+            <h2 className={styles.historyHeading}>{data.history.heading}</h2>
             <div className={styles.historyPara}>
-              Atasoy Teknoloji Sistemleri <strong>1992 yılında</strong> Uğur ATASOY ve Mustafa ATASOY tarafından teknik servis ve seslendirme sistemleri üzerine Atasoy Elektronik olarak kurulmuştur. 
+              {data.history.p1}
             </div>
             <div className={styles.historyPara}>
-              Firmamız kısa sürede kalitesi ve bilgisiyle kendisini kanıtlamış olup, kalite ve güvenin değişmez adresi olmuştur. Firmamız <strong>2000 yılında</strong> elektronik ürün satışı ve servisliği anlamında; Kütahya ili Simav ilçesinde bir ilki gerçekleştirip hem satış hem de servisliğini yapan tek firma olarak dikkatleri üzerine çekmiştir.
+              {data.history.p2}
             </div>
             <div className={styles.highlightBox}>
               <motion.p 
@@ -121,7 +126,7 @@ export default function KurumsalPage() {
                 viewport={{ once: false }}
                 transition={{ delay: 0.3 }}
               >
-                "Güvenlik sektöründeki ilk adımlarını ise 2000’li yılların ortalarında atarak kendisinden sıkça söz ettirmiş, kalite ve güven denince akla gelen ilk ve tek adres olmuştur."
+                "{data.history.highlight}"
               </motion.p>
             </div>
           </motion.div>
@@ -173,7 +178,7 @@ export default function KurumsalPage() {
             </div>
 
             <div className={styles.timelineItemsGrid}>
-              {years.map((mile, i) => (
+              {data.milestones.map((mile: any, i: number) => (
                 <motion.div 
                   key={i} 
                   className={styles.timelineItem}

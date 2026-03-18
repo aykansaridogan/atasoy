@@ -1,167 +1,247 @@
 .akinsoftPage {
-  min-height: 100vh;
-  background: #ffffff;
-  padding-bottom: 120px;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: #0f172a;
+    background: white;
+    color: #0f172a;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    padding-top: 100px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
 /* ── HERO ── */
 .hero {
-  position: relative;
-  padding: 160px 0 100px;
-  background: #ffffff;
-  overflow: hidden;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  background: radial-gradient(circle at 70% 30%, rgba(220, 38, 38, 0.03) 0%, transparent 60%);
-  z-index: 0;
-}
-
-.container {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 0 40px;
-  position: relative;
-  z-index: 10;
-}
-
-.heroContent {
-  max-width: 800px;
+    padding: 100px 0 80px;
+    text-align: center;
 }
 
 .badge {
-  display: inline-block;
-  background: rgba(220, 38, 38, 0.08);
-  color: #dc2626;
-  padding: 8px 20px;
-  border-radius: 100px;
-  font-size: 0.8rem;
-  font-weight: 850;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
-  text-transform: uppercase;
+    color: #ef4444;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 20px;
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-  font-weight: 950;
-  letter-spacing: -3px;
-  line-height: 1.05;
-  margin-bottom: 30px;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    letter-spacing: -1.5px;
 }
 
-.title span {
-  color: #dc2626;
+.accent {
+    color: #ef4444;
 }
 
 .description {
-  font-size: 1.25rem;
-  color: #64748b;
-  line-height: 1.6;
-  font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 60px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* ── VISION SECTION ── */
-.visionSection {
-  padding: 120px 0;
-  position: relative;
+.heroStats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 40px;
 }
 
-.visionGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+.statVal {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
 }
 
-.visionText h2 {
-  font-size: 2.8rem;
-  font-weight: 950;
-  margin-bottom: 30px;
-  letter-spacing: -1.5px;
+.statLabel {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-top: 4px;
 }
 
-.visionText p {
-  font-size: 1.15rem;
-  color: #475569;
-  line-height: 1.8;
-  margin-bottom: 24px;
-}
-
-.highlightBox {
-  background: #f8fafc;
-  border-left: 6px solid #dc2626;
-  padding: 40px;
-  border-radius: 0 32px 32px 0;
-  font-style: italic;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #0f172a;
-  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.03);
-}
-
-/* ── SOLUTIONS GRID ── */
-.solutionsSection {
-  padding: 100px 0;
+/* ── VISION JOURNEY (Minimalist Vertical) ── */
+.journeySection {
+    padding: 100px 0;
+    background: #f8fafc;
 }
 
 .sectionHeader {
-  text-align: center;
-  margin-bottom: 60px;
+    text-align: center;
+    margin-bottom: 80px;
 }
 
-.sectionHeader h3 {
-  font-size: 2.2rem;
-  font-weight: 950;
-  margin-bottom: 12px;
+.sectionHeader h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
 }
 
-.solutionGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+.sectionHeader p {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.visionTimeline {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0;
+}
+
+.timelineItem {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timelineItem:last-child { margin-bottom: 0; }
+
+.yearSide {
+    min-width: 80px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ef4444;
+    text-align: right;
+    padding-top: 4px;
+}
+
+.lineSide {
+    position: relative;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.dot {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: #ef4444;
+    border: 3px solid white;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.contentSide {
+    padding-bottom: 20px;
+}
+
+.contentSide p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* ── SOLUTIONS (Clean Cards) ── */
+.solutionsSection {
+    padding: 120px 0;
+}
+
+.solutionsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
 }
 
 .solutionCard {
-  background: white;
-  border: 1px solid #e2e8f0;
-  padding: 40px;
-  border-radius: 32px;
-  transition: all 0.4s;
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: 0.3s;
 }
 
 .solutionCard:hover {
-  transform: translateY(-8px);
-  border-color: #dc2626;
-  box-shadow: 0 20px 40px rgba(220, 38, 38, 0.05);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: #ef4444;
 }
 
-.solutionCard h4 {
-  font-size: 1.4rem;
-  font-weight: 900;
-  margin-bottom: 16px;
+.cardIcon {
+    width: 48px;
+    height: 48px;
+    background: #fff5f5;
+    color: #ef4444;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.solutionCard h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
 }
 
 .solutionCard p {
-  color: #64748b;
-  line-height: 1.6;
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 0.95rem;
 }
 
-@media (max-width: 1024px) {
-  .visionGrid { grid-template-columns: 1fr; gap: 40px; }
-  .solutionGrid { grid-template-columns: repeat(2, 1fr); }
-  .container { padding: 0 20px; }
+/* ── CTA ── */
+.ctaBox {
+    background: #f1f5f9;
+    border-radius: 56px;
+    padding: 100px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 100px;
+}
+
+.ctaBox h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.ctaBox p {
+    font-size: 1.15rem;
+    opacity: 0.7;
+    margin-bottom: 40px;
+}
+
+.primaryBtn {
+    background: #ef4444;
+    color: white;
+    padding: 18px 45px;
+    border-radius: 100px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.primaryBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(239, 68, 68, 0.4);
 }
 
 @media (max-width: 768px) {
-  .solutionGrid { grid-template-columns: 1fr; }
-  .title { font-size: 3rem; }
+    .title { font-size: 2.5rem; }
+    .heroStats { flex-direction: column; gap: 20px; }
+    .solutionsGrid { grid-template-columns: 1fr; }
+    .timelineItem { gap: 20px; }
+    .yearSide { min-width: 60px; font-size: 1.1rem; }
 }

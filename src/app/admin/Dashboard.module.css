@@ -1,0 +1,222 @@
+.container {
+    padding: 0;
+  }
+  
+  .welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    background: linear-gradient(135deg, #015198, #3b82f6);
+    color: white;
+    padding: 40px;
+    border-radius: 40px;
+    box-shadow: 0 30px 60px -10px rgba(1, 81, 152, 0.2);
+  }
+  
+  .welcomeText h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: -1.5px;
+  }
+  
+  .welcomeText p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    font-weight: 600;
+  }
+  
+  .liveBadge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4ade80;
+    animation: pulse 2s infinite;
+  }
+  
+  .statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+  
+  .statCard {
+    background: white;
+    padding: 30px;
+    border-radius: 36px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .statCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 35px 70px -15px rgba(15, 23, 42, 0.08);
+    border-color: #e2e8f0;
+  }
+  
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .iconBox {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .count {
+    font-size: 1.75rem;
+    font-weight: 950;
+    color: #0f172a;
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  .statCard h3 {
+    font-size: 1.2rem;
+    font-weight: 850;
+    color: #475569;
+    margin-bottom: 25px;
+  }
+  
+  .cardLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  
+  .cardLink:hover {
+    color: #015198;
+    gap: 15px;
+  }
+  
+  .recentActivity {
+    background: white;
+    padding: 40px;
+    border-radius: 40px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+  }
+  
+  .recentActivity .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+  }
+  
+  .recentActivity h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #015198;
+  }
+  
+  .settingsLink {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  
+  .activityList {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .activityItem {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f8fafc;
+  }
+  
+  .activityItem:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  
+  .activityIcon {
+    width: 48px;
+    height: 48px;
+    background: #f1f5f9;
+    color: #015198;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .activityInfo h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: #1e293b;
+  }
+  
+  .activityInfo p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  @media (max-width: 768px) {
+    .welcome {
+      flex-direction: column;
+      gap: 25px;
+      padding: 30px;
+      border-radius: 30px;
+    }
+    
+    .welcomeText h1 {
+      font-size: 1.75rem;
+    }
+    
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .recentActivity {
+      padding: 30px;
+      border-radius: 30px;
+    }
+  }

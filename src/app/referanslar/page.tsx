@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useMemo } from 'react';
+import React, { useRef, useState, useMemo, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -125,96 +125,58 @@ const ReferenceCard = ({ refData }: { refData: any }) => {
     );
 };
 
-const categories = [
-    { id: 'all', label: 'TÜMÜ', icon: <LayoutGrid size={16} /> },
-    { id: 'kamu', label: 'KAMU KURUMLARI', icon: <Building size={16} /> },
-    { id: 'otel', label: 'OTEL & TURİZM', icon: <Hotel size={16} /> },
-    { id: 'saglik', label: 'SAĞLIK', icon: <Hospital size={16} /> },
-    { id: 'egitim', label: 'EĞİTİM', icon: <GraduationCap size={16} /> },
-];
-
-const referanslar = [
-    {
-        id: 1,
-        category: 'otel',
-        title: "Gülümser Hatun Termal Otel",
-        image: "https://www.gulumserhatun.com/img/content/517353534e.jpg?fit=crop&s=4ff09ab2eb7e57c8a0990bbabd6384fb",
-        location: "Kütahya Merkez",
-        icon: <Hotel size={28} />,
-        accent: "#015198",
-        desc: "86 dönüm arazi üzerine kurulu dev tesisin tüm teknolojik altyapısı, PTS'den çağrı merkezine kadar anahtar teslim tarafımızca tamamlanmıştır.",
-        tags: ["PTS", "Network", "Santral"],
-        sticker: "PREMIUM PROJE"
-    },
-    {
-        id: 2,
-        category: 'saglik',
-        title: "Özel Kütahya Hastanesi",
-        image: "https://www.tutap.com.tr/upload/tanitimlar/1345121312325a.jpg",
-        location: "Kütahya Merkez",
-        icon: <Hospital size={28} />,
-        accent: "#10b981",
-        desc: "Akıllı hastane konseptiyle tüm iletişim altyapısı ve Eskişehir ofisi ile entegre IP santral çözümleri kurulmuştur.",
-        tags: ["IP Santral", "Çağrı Merkezi"],
-        sticker: "SAĞLIK SEKTÖRÜ"
-    },
-    {
-        id: 3,
-        category: 'kamu',
-        title: "Milli Eğitim Müdürlüğü",
-        image: "https://kutahya.meb.gov.tr/meb_iys_dosyalar/2018_07/02104429_IMG_5039.jpg",
-        location: "Kütahya Merkez",
-        icon: <GraduationCap size={28} />,
-        accent: "#f43f5e",
-        desc: "Yeni hizmet binası telefon santral sistemi Karel markasıyla modern iletişim standartlarında kurulmuştur.",
-        tags: ["Karel Santral", "Ofis İletişim"],
-        sticker: "KAMU ÇÖZÜMÜ"
-    },
-    {
-        id: 4,
-        category: 'kamu',
-        title: "İş Kurumu (İŞKUR)",
-        image: "https://kutahyaeksprescom.teimg.com/crop/1280x720/kutahyaekspres-com/wp/uploads/2023/10/kutahya-is-kur.jpg",
-        location: "Kütahya / Merkez",
-        icon: <Briefcase size={28} />,
-        accent: "#4f46e5",
-        desc: "Kiosklardan yangın sistemlerine, toplantı salonu seslendirmesinden network altyapısına kadar tüm donanım sağlanmıştır.",
-        tags: ["Network", "Seslendirme", "Güvenlik"],
-        sticker: "KURUMSAL"
-    },
-    {
-        id: 5,
-        category: 'kamu',
-        title: "Tavşanlı Belediyesi",
-        image: "https://kutahyaeksprescom.teimg.com/crop/1280x720/kutahyaekspres-com/wp/uploads/2023/08/tavsanli-belediyesi.jpg",
-        location: "Tavşanlı",
-        icon: <Building size={28} />,
-        accent: "#015198",
-        desc: "Belediye hizmet binası yangın santrali ve gelişmiş geçiş kontrol sistemleri projeleri anahtar teslim yapılmıştır.",
-        tags: ["Yangın Sistemi", "Geçiş Kontrol"],
-        sticker: "YEREL YÖNETİM"
-    },
-    {
-        id: 6,
-        category: 'egitim',
-        title: "Özel İsabet Okulları",
-        image: "https://tavsiyemiz.com/uploads/service-cover/ozel-kutahya-isabet-okullari-1828390739041528.webp",
-        location: "Kütahya Çamlıca",
-        icon: <School size={28} />,
-        accent: "#eab308",
-        desc: "Okul binası güvenlik altyapısı ve çok amaçlı salon teknolojik donanımları uzman kadromuzca yapılmıştır.",
-        tags: ["Güvenlik", "Salon Donanım"],
-        sticker: "EĞİTİM DESTEK"
-    }
-];
-
 export default function ReferanslarPage() {
+    const [dynamicRefs, setDynamicRefs] = useState<any[]>([]);
+    const [categories, setCategories] = useState<any[]>([
+        { id: 'all', label: 'TÜMÜ', icon: <LayoutGrid size={16} /> }
+    ]);
     const [activeTab, setActiveTab] = useState('all');
 
+    useEffect(() => {
+        fetch('/api/content')
+            .then(res => res.json())
+            .then(data => {
+                // Fetch Categories
+                if (data.referenceCategories) {
+                    const mappedCats = data.referenceCategories.map((c: any) => {
+                        let icon = <Building size={16} />;
+                        if (c.id === 'otel') icon = <Hotel size={16} />;
+                        else if (c.id === 'saglik') icon = <Hospital size={16} />;
+                        else if (c.id === 'egitim') icon = <School size={16} />;
+                        else if (c.id === 'kamu') icon = <Building size={16} />;
+                        return { ...c, icon };
+                    });
+                    setCategories([
+                        { id: 'all', label: 'TÜMÜ', icon: <LayoutGrid size={16} /> },
+                        ...mappedCats
+                    ]);
+                }
+
+                // Fetch References
+                if (data.references) {
+                    const mapped = data.references.map((ref: any) => {
+                        let icon = <Building size={28} />;
+                        let accent = "#015198";
+                        
+                        if (ref.category === 'otel') icon = <Hotel size={28} />;
+                        else if (ref.category === 'saglik') { icon = <Hospital size={28} />; accent = "#10b981"; }
+                        else if (ref.category === 'egitim') { icon = <School size={28} />; accent = "#eab308"; }
+                        else if (ref.category === 'kamu') {
+                            if (ref.title.includes("İŞKUR")) icon = <Briefcase size={28} />;
+                            else if (ref.title.includes("Milli Eğitim")) icon = <GraduationCap size={28} />;
+                        }
+
+                        return { ...ref, icon, accent };
+                    });
+                    setDynamicRefs(mapped);
+                }
+            });
+    }, []);
+
     const filteredRefs = useMemo(() => {
-        if (activeTab === 'all') return referanslar;
-        return referanslar.filter(item => item.category === activeTab);
-    }, [activeTab]);
+        if (activeTab === 'all') return dynamicRefs;
+        return dynamicRefs.filter(item => item.category === activeTab);
+    }, [activeTab, dynamicRefs]);
 
     return (
         <div className={styles.referanslarPage} style={{ perspective: "2000px" }}>

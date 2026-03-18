@@ -1,9 +1,9 @@
 "use client";
 
-import React, { cloneElement, useCallback, useEffect } from "react";
+import React, { cloneElement, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import {
   Wind,
@@ -12,49 +12,127 @@ import {
   Eye,
   Bus,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  ShieldCheck
 } from "lucide-react";
 import styles from "./styles/Services.module.css";
 
-const services = [
-  {
-    title: "Proje Çalışmaları",
-    desc: "Endüstriyel ve kurumsal projeleriniz için profesyonel projelendirme ve mühendislik hizmetleri.",
-    icon: <Wind size={40} />,
-    link: "/hizmetler/proje",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
-  },
-  {
-    title: "Yazılım & Entegre",
-    desc: "İşyerlerinizde ihtiyaç duyduğunuz yazılım ve paket programlarla zamandan tasarruf edin, akınsoft ile her alana uygun programlarımıza göz atın..",
-    icon: <LinkIcon size={40} />,
-    link: "/hizmetler/yazilim",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
-  },
-  {
-    title: "Yüz Yüze Teknoloji",
-    desc: "Teknolojik dönüşüm yolculuğunuzda yerinde danışmanlık ve direkt teknik destekle her an yanınızdayız.",
-    icon: <MessageCircle size={40} />,
-    link: "/hizmetler/teknoloji",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
-  },
-  {
-    title: "Geleceği Görüyoruz",
-    desc: "Yapay zeka analizli görüntüleme ve akıllı şehir altyapılarıyla yarının güvenliğini bugünden inşa ediyoruz.",
-    icon: <Eye size={40} />,
-    link: "/hizmetler/gelecek",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
-  },
-  {
-    title: "Okul Yolu",
-    desc: "Okul Yolu ile Velilerin İçi Rahat! Akıllı takip sistemleriyle öğrencilerin güvenliğini sağlıyoruz.",
-    icon: <Bus size={40} />,
-    link: "/hizmetler/güvenlik",
-    image: "https://www.atasoyelektronik.com.tr/wp-content/uploads/2018/10/slider-03.jpg"
-  }
-];
+const ServiceCard = ({ service, idx }: { service: any, idx: number }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div className={styles.emblaSlide}>
+      <motion.div
+        className={styles.modernCard}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: idx * 0.1 }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <div className={styles.cardStatic}>
+          <div className={styles.staticIconContainer}>
+            {cloneElement(service.icon as any, {
+              size: 54,
+              strokeWidth: 1.2,
+              className: styles.staticIcon
+            })}
+          </div>
+          <h3 className={styles.cardTitle}>{service.title}</h3>
+          <div className={styles.cardDivider}></div>
+          <div className={styles.cardBottomLabel}>
+            <span>KEŞFEDİN</span>
+            <div className={styles.smallArrow}></div>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isHovered && (
+            <motion.div
+              className={styles.cardHover}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className={styles.hoverBg}>
+                <Image src={service.image} alt={service.title} fill className={styles.hoverImg} />
+                <div className={styles.hoverOverlay}></div>
+              </div>
+              <div className={styles.hoverContent}>
+                <div className={styles.hoverHeader}>
+                  <motion.div
+                    className={styles.hoverIcon}
+                    initial={{ y: -20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.1 }}
+                  >
+                    {service.icon}
+                  </motion.div>
+                  <motion.h3
+                    className={styles.hoverTitle}
+                    initial={{ y: 10, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.2 }}
+                  >
+                    {service.title}
+                  </motion.h3>
+                  <motion.div
+                    className={styles.hoverLine}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 0.3 }}
+                  ></motion.div>
+                </div>
+                <motion.p
+                  className={styles.hoverDesc}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  {service.desc}
+                </motion.p>
+                <div style={{ marginTop: 10 }}>
+                  <Link href={service.link} className={styles.hoverLink}>
+                    Detaylı Bilgi
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+};
 
 const Services = () => {
+  const [servicesData, setServicesData] = useState<any[]>([]);
+
+  const getIcon = (title: string) => {
+    if (title.includes("Proje")) return <Wind size={40} />;
+    if (title.includes("Yazılım")) return <LinkIcon size={40} />;
+    if (title.includes("Teknoloji")) return <MessageCircle size={40} />;
+    if (title.includes("Okul")) return <Bus size={40} />;
+    if (title.includes("Gelecek") || title.includes("Göre")) return <Eye size={40} />;
+    return <ShieldCheck size={40} />;
+  };
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.services) {
+          const mapped = data.services.map((s: any) => ({
+            ...s,
+            icon: getIcon(s.title)
+          }));
+          setServicesData(mapped);
+        }
+      });
+  }, []);
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -104,106 +182,8 @@ const Services = () => {
 
         <div className={styles.embla} ref={emblaRef}>
           <div className={styles.emblaContainer}>
-            {services.map((service, idx) => (
-              <div key={idx} className={styles.emblaSlide}>
-                <motion.div
-                  className={styles.modernCard}
-                  initial="hidden"
-                  whileInView="visible"
-                  whileHover="hover"
-                  viewport={{ once: false, margin: "-50px" }}
-                  variants={{
-                    hidden: { opacity: 0, y: 40 },
-                    visible: { opacity: 1, y: 0 }
-                  }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                >
-                  <div className={styles.cardStatic}>
-
-                    <div className={styles.staticIconContainer}>
-                      {cloneElement(service.icon as any, {
-                        size: 54,
-                        strokeWidth: 1.2,
-                        className: styles.staticIcon
-                      })}
-                    </div>
-                    <h3 className={styles.cardTitle}>{service.title}</h3>
-                    <div className={styles.cardDivider}></div>
-                    <div className={styles.cardBottomLabel}>
-                      <span>KEŞFEDİN</span>
-                      <div className={styles.smallArrow}></div>
-                    </div>
-                  </div>
-
-                  <motion.div
-                    className={styles.cardHover}
-                    initial="initial"
-                    variants={{
-                      initial: { opacity: 0 },
-                      hover: { opacity: 1 }
-                    }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <div className={styles.hoverBg}>
-                      <Image src={service.image} alt={service.title} fill className={styles.hoverImg} />
-                      <div className={styles.hoverOverlay}></div>
-                    </div>
-                    <div className={styles.hoverContent}>
-                      <div className={styles.hoverHeader}>
-                        <motion.div
-                          className={styles.hoverIcon}
-                          variants={{
-                            initial: { y: -20, opacity: 0 },
-                            hover: { y: 0, opacity: 1 }
-                          }}
-                          transition={{ duration: 0.5, delay: 0.1 }}
-                        >
-                          {service.icon}
-                        </motion.div>
-                        <motion.h3
-                          className={styles.hoverTitle}
-                          variants={{
-                            initial: { y: 10, opacity: 0 },
-                            hover: { y: 0, opacity: 1 }
-                          }}
-                          transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                          {service.title}
-                        </motion.h3>
-                        <motion.div
-                          className={styles.hoverLine}
-                          variants={{
-                            initial: { scaleX: 0 },
-                            hover: { scaleX: 1 }
-                          }}
-                          transition={{ duration: 0.5, delay: 0.3 }}
-                        ></motion.div>
-                      </div>
-                      <motion.p
-                        className={styles.hoverDesc}
-                        variants={{
-                          initial: { opacity: 0, y: 10 },
-                          hover: { opacity: 1, y: 0 }
-                        }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
-                      >
-                        {service.desc}
-                      </motion.p>
-                      <motion.div
-                        variants={{
-                          initial: { opacity: 0, scale: 0.9 },
-                          hover: { opacity: 1, scale: 1 }
-                        }}
-                        transition={{ duration: 0.5, delay: 0.5 }}
-                      >
-                        <Link href={service.link} className={styles.hoverLink}>
-                          Detaylı Bilgi
-                        </Link>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                </motion.div>
-              </div>
+            {servicesData.map((service, idx) => (
+              <ServiceCard key={idx} service={service} idx={idx} />
             ))}
           </div>
         </div>

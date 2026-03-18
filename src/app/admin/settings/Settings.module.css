@@ -1,0 +1,29 @@
+.container { background: transparent; }
+.card { background: white; border-radius: 40px; padding: 60px; border: 1px solid #f1f5f9; box-shadow: 0 10px 40px rgba(0,0,0,0.02); max-width: 900px; margin: 0 auto; }
+.header { margin-bottom: 50px; }
+.header h2 { font-size: 2rem; font-weight: 950; color: #015198; margin-bottom: 12px; letter-spacing: -1px; }
+.header p { color: #94a3b8; font-weight: 600; line-height: 1.6; }
+
+.form { display: flex; flex-direction: column; gap: 30px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.inputGroup { display: flex; flex-direction: column; gap: 10px; }
+.inputGroup label { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; padding-left: 15px; }
+.inputGroup label svg { color: #3b82f6; }
+
+.inputGroup input, .inputGroup textarea { padding: 18px 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; font-weight: 700; font-size: 1rem; color: #1e293b; outline: none; transition: all 0.3s; }
+.inputGroup input:focus, .inputGroup textarea:focus { border-color: #3b82f6; background: white; box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.08); }
+
+.footer { margin-top: 50px; padding-top: 40px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end; }
+.saveBtn { background: #015198; color: white; border: none; padding: 18px 45px; border-radius: 18px; font-weight: 900; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 35px rgba(1, 81, 152, 0.3); }
+
+.saveBtn:hover { transform: translateY(-5px); background: #003d73; box-shadow: 0 20px 45px rgba(1, 81, 152, 0.4); }
+.saveBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.loading { padding: 80px; text-align: center; font-weight: 950; color: #64748b; font-size: 1.5rem; }
+
+@media (max-width: 768px) {
+    .card { padding: 40px 25px; border-radius: 30px; }
+    .grid { grid-template-columns: 1fr; gap: 20px; }
+    .header h2 { font-size: 1.5rem; }
+    .saveBtn { width: 100%; justify-content: center; }
+}

@@ -1,22 +1,24 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import styles from "./styles/Stats.module.css";
 
-const stats = [
-  { num: "43", label: "TAMAMLANAN PROJELER" },
-  { num: "7", label: "DEVAM EDEN PROJELER" },
-  { num: "89", label: "ÇALIŞILAN KAMU KURUMLARI" },
-  { num: "102", label: "ÇALIŞILAN ÖZEL SEKTÖR" }
-];
-
 const Stats = () => {
+  const [statsData, setStatsData] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.stats) setStatsData(data.stats);
+      });
+  }, []);
   return (
     <section className={styles.statsSection}>
       <div className="container">
         <div className={styles.statsGrid}>
-          {stats.map((stat, idx) => (
+          {statsData.map((stat: any, idx: number) => (
             <motion.div
               key={idx}
               className={styles.statBox}

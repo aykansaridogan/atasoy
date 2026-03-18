@@ -1,5 +1,7 @@
 'use client';
 
+import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -16,6 +18,19 @@ import {
 import styles from './styles/Footer.module.css';
 
 const Footer = () => {
+  const [settings, setSettings] = useState<any>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then(res => res.json())
+      .then(data => {
+        if (data.settings) setSettings(data.settings);
+      });
+  }, []);
+
+  if (pathname?.startsWith('/admin')) return null;
+
   const fadeInUp = {
     initial: { y: 20, opacity: 0 },
     whileInView: { y: 0, opacity: 1 },
@@ -117,15 +132,15 @@ const Footer = () => {
           <div className={styles.contactItems}>
             <div className={styles.contactItem}>
               <MapPin size={18} />
-              <p>Cumhuriyet Cad. No:123, Kütahya</p>
+              <p>{settings?.address || 'Cumhuriyet Cad. No:123, Kütahya'}</p>
             </div>
             <div className={styles.contactItem}>
               <Phone size={18} />
-              <p><a href="tel:+902743330287">+90 (274) 333 0 287</a></p>
+              <p><a href={`tel:${settings?.phone}`}>{settings?.phone || '+90 (274) 333 0 287'}</a></p>
             </div>
             <div className={styles.contactItem}>
               <Mail size={18} />
-              <p><a href="mailto:bilgi@atasoyelektronik.com.tr">bilgi@atasoyelektronik.com.tr</a></p>
+              <p><a href={`mailto:${settings?.email}`}>{settings?.email || 'bilgi@atasoyelektronik.com.tr'}</a></p>
             </div>
           </div>
         </motion.div>
@@ -133,7 +148,7 @@ const Footer = () => {
 
       <div className={styles.footerBottom}>
         <div className={`container ${styles.bottomContent}`}>
-          <p>&copy; {new Date().getFullYear()} Atasoy Teknoloji Sistemleri. Tüm Hakları Saklıdır.</p>
+          <p>&copy; {new Date().getFullYear()} {settings?.siteTitle || 'Atasoy Teknoloji Sistemleri'}. Tüm Hakları Saklıdır.</p>
           <div className={styles.legalLinks}>
             <Link href="/gizlilik">Gizlilik</Link>
             <Link href="/kvkk">KVKK</Link>

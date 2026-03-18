@@ -1,0 +1,43 @@
+.container { display: flex; flex-direction: column; gap: 60px; }
+.section { background: white; border-radius: 40px; padding: 40px; border: 1px solid #f1f5f9; box-shadow: 0 10px 40px rgba(0,0,0,0.02); }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.headerTitle { display: flex; align-items: center; gap: 15px; font-weight: 900; font-size: 1.25rem; }
+.addBtn { background: #015198; color: white; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; gap: 8px; align-items: center; transition: 0.3s; }
+.addBtn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(1,81,152,0.2); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; }
+.card { background: #f8fafc; border-radius: 20px; padding: 20px; text-align: center; position: relative; border: 1px solid #e2e8f0; }
+.card img { max-width: 100%; height: 60px; object-fit: contain; }
+.cardActions { position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; opacity: 0; transition: 0.3s; }
+.card:hover .cardActions { opacity: 1; }
+.cardActions button { width: 28px; height: 28px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; background: white; color: #64748b; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.cardActions button.del { color: #ef4444; }
+
+.statsList { display: flex; flex-direction: column; gap: 15px; }
+.statItem { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 20px 30px; border-radius: 24px; border: 1px solid #e2e8f0; }
+.statMain { display: flex; align-items: center; gap: 30px; }
+.statNum { font-size: 1.5rem; font-weight: 900; color: #015198; font-family: 'Outfit', sans-serif; min-width: 60px; }
+.statLabel { font-size: 0.9rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 1px; }
+.itemActions { display: flex; gap: 10px; }
+.itemActions button { padding: 10px; border-radius: 10px; border: none; background: white; color: #64748b; cursor: pointer; transition: 0.3s; }
+.itemActions button.del { color: #ef4444; background: #fee2e2; }
+
+/* Modal styles REUSE */
+.modalOverlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(10px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { background: white; width: 100%; max-width: 500px; border-radius: 32px; padding: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+.modalHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.modalHeader h3 { font-size: 1.5rem; font-weight: 950; color: #015198; }
+.modalHeader button { background: none; border: none; cursor: pointer; color: #94a3b8; }
+.modalBody { display: flex; flex-direction: column; gap: 20px; }
+.inputGroup { display: flex; flex-direction: column; gap: 6px; }
+.inputGroup label { font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1px; padding-left: 10px; }
+.inputGroup input { padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-weight: 700; outline: none; transition: 0.3s; }
+.inputGroup input:focus { border-color: #3b82f6; background: white; }
+.saveBtn { background: #015198; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; gap: 10px; align-items: center; }
+
+@media (max-width: 768px) {
+    .section { padding: 30px 20px; border-radius: 30px; }
+    .statItem { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .itemActions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .itemActions button { text-align: center; display: flex; justify-content: center; }
+}
