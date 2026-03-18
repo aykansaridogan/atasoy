@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect } from "react";
+import React, { cloneElement, useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -108,27 +108,36 @@ const Services = () => {
               <div key={idx} className={styles.emblaSlide}>
                 <motion.div
                   className={styles.modernCard}
+                  initial="hidden"
+                  whileInView="visible"
                   whileHover="hover"
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: false, margin: "-50px" }}
+                  variants={{
+                    hidden: { opacity: 0, y: 40 },
+                    visible: { opacity: 1, y: 0 }
+                  }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
                 >
                   <div className={styles.cardStatic}>
-                    <motion.div
-                      className={styles.cardIcon}
-                      variants={{
-                        initial: { scale: 1 },
-                        hover: { scale: 1.1, color: "var(--primary)" }
-                      }}
-                    >
-                      {service.icon}
-                    </motion.div>
+
+                    <div className={styles.staticIconContainer}>
+                      {cloneElement(service.icon as any, {
+                        size: 54,
+                        strokeWidth: 1.2,
+                        className: styles.staticIcon
+                      })}
+                    </div>
                     <h3 className={styles.cardTitle}>{service.title}</h3>
+                    <div className={styles.cardDivider}></div>
+                    <div className={styles.cardBottomLabel}>
+                      <span>KEŞFEDİN</span>
+                      <div className={styles.smallArrow}></div>
+                    </div>
                   </div>
 
                   <motion.div
                     className={styles.cardHover}
+                    initial="initial"
                     variants={{
                       initial: { opacity: 0 },
                       hover: { opacity: 1 }

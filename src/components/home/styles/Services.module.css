@@ -110,10 +110,10 @@
   background: #ffffff;
   border-radius: 40px;
   overflow: hidden;
-  border: 1px solid #f1f5f9;
+  border: 1px solid #e2e8f0;
   cursor: pointer;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
-  transition: box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.05);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modernCard:hover {
@@ -130,22 +130,82 @@
   text-align: center;
   padding: 40px;
   z-index: 10;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  transition: all 0.5s ease;
 }
 
-.cardIcon {
+.cardNumber {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  font-size: 0.9rem;
+  font-weight: 950;
   color: var(--primary);
-  margin-bottom: 30px;
-  background: #f8fafc;
-  padding: 22px;
-  border-radius: 28px;
-  border: 1px solid #f1f5f9;
+  opacity: 0.3;
+  letter-spacing: 2px;
+}
+
+.staticIconContainer {
+  margin-bottom: 25px;
+  color: var(--primary);
+  opacity: 0.8;
+  background: white;
+  padding: 24px;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.staticIcon {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardDivider {
+  width: 40px;
+  height: 2px;
+  background: var(--primary);
+  opacity: 0.2;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+.cardBottomLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #64748b;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.smallArrow {
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+
+.smallArrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .cardTitle {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.45rem;
+  font-weight: 950;
   color: #0f172a;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.8px;
+  text-transform: uppercase;
+  max-width: 90%;
+  line-height: 1.1;
 }
 
 .cardHover {

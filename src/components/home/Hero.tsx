@@ -100,7 +100,7 @@ const Hero = () => {
       opacity: 1,
       transition: {
         duration: 1.2,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.16, 1, 0.3, 1] as any,
         delay: 0.4 + i * 0.1
       }
     })

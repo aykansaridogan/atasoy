@@ -32,11 +32,17 @@
 }
 
 @keyframes beamMove {
-  0% { transform: rotate(35deg) translateX(-500px); }
-  100% { transform: rotate(35deg) translateX(1500px); }
+  0% {
+    transform: rotate(35deg) translateX(-500px);
+  }
+
+  100% {
+    transform: rotate(35deg) translateX(1500px);
+  }
 }
 
-.lightBlob, .lightBlob2 {
+.lightBlob,
+.lightBlob2 {
   position: absolute;
   width: 700px;
   height: 700px;
@@ -94,14 +100,15 @@
 
 .partnerLogoImg {
   object-fit: contain;
-  image-rendering: -webkit-optimize-contrast; /* Ekstra keskinlik için */
+  image-rendering: -webkit-optimize-contrast;
+  /* Ekstra keskinlik için */
 }
 
 .overlay {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at center, transparent 0%, var(--bg-primary) 100%),
-              linear-gradient(to right, var(--bg-primary) 0%, transparent 30%, transparent 70%, var(--bg-primary) 100%);
+    linear-gradient(to right, var(--bg-primary) 0%, transparent 30%, transparent 70%, var(--bg-primary) 100%);
   z-index: 2;
 }
 
@@ -181,7 +188,10 @@
   border: 1px solid var(--gray-100);
 }
 
-.badgeIcon { color: var(--primary); }
+.badgeIcon {
+  color: var(--primary);
+}
+
 .badgeText {
   font-size: 0.95rem;
   font-weight: 800;
@@ -315,20 +325,76 @@
 }
 
 @media (max-width: 1200px) {
-  .title { font-size: 4rem; }
-  .statsRow { gap: 60px; }
-  .progressTrack { display: none; }
+  .title {
+    font-size: 4rem;
+  }
+
+  .statsRow {
+    gap: 60px;
+  }
+
+  .progressTrack {
+    display: none;
+  }
 }
 
 @media (max-width: 992px) {
-  .title { font-size: 3.2rem; }
-  .statsRow { display: none; }
-  .slideContent { text-align: center; }
-  .topInfo { flex-direction: column; align-items: center; }
-  .description { margin: 0 auto 40px auto; }
+  .title {
+    font-size: 3.2rem;
+  }
+
+  .statsRow {
+    display: none;
+  }
+
+  .slideContent {
+    text-align: center;
+    padding-top: 140px;
+    padding-bottom: 60px;
+  }
+
+  .topInfo {
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+    margin-bottom: 35px;
+  }
+
+  .logoCircle {
+    width: 90px;
+    height: 90px;
+    padding: 14px;
+  }
+
+  .description {
+    margin: 0 auto 40px auto;
+    font-size: 1.2rem;
+  }
 }
 
 @media (max-width: 768px) {
-  .title { font-size: 2.8rem; }
-  .premiumBtn { width: 100%; justify-content: space-between; }
+  .title {
+    font-size: 2.8rem;
+    letter-spacing: -2px;
+  }
+
+  .slideContent {
+    padding-top: 120px;
+  }
+
+  .premiumBtn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 6px 6px 30px;
+  }
+
+  .btnLabel {
+    font-size: 1rem;
+    margin-right: 15px;
+  }
+
+  .btnArrow {
+    width: 50px;
+    height: 50px;
+  }
 }
